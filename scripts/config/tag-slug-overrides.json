@@ -12,6 +12,7 @@
 
   "系统": "system",
   "系统设置": "system-settings",
+
   "用户登陆注册": "user-auth",
   "用户管理": "user-management",
   "两步验证": "two-factor-auth",
