@@ -7,7 +7,7 @@ import { ComplianceNotice } from '@/components/compliance-notice';
 // import { AISearchTrigger } from '@/components/search';
 import 'katex/dist/katex.min.css';
 import { notFound } from 'next/navigation';
-import { i18n } from '@/lib/i18n';
+import { i18n, getLocalePath } from '@/lib/i18n';
 
 export default async function Layout({
   params,
@@ -25,17 +25,22 @@ export default async function Layout({
 
   const base = baseOptions(lang);
   const ALLOWED_SECTIONS = ['api', 'apps'];
+  const docsUrl = getLocalePath(lang, 'docs');
   const fullTree = source.pageTree[lang];
   const tree = {
     ...fullTree,
-    children: fullTree.children.filter(
-      (node) =>
-        node.type === 'folder' &&
-        node.index !== undefined &&
-        ALLOWED_SECTIONS.some((section) =>
-          node.index?.url.endsWith(`/docs/${section}`)
-        )
-    ),
+    children: fullTree.children.filter((node) => {
+      if (node.type !== 'folder') return false;
+      const urls = [
+        ...(node.index ? [node.index.url] : []),
+        ...node.children
+          .filter((child) => child.type === 'page')
+          .map((child) => child.url),
+      ];
+      return ALLOWED_SECTIONS.some((section) =>
+        urls.includes(`${docsUrl}/${section}`)
+      );
+    }),
   };
 
   return (
