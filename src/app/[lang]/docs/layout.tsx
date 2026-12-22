@@ -1,7 +1,7 @@
 import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
-import { Footer } from '@/components/footer';
+import type * as PageTree from 'fumadocs-core/page-tree';
 import { ComplianceNotice } from '@/components/compliance-notice';
 // AI feature temporarily disabled
 // import { AISearchTrigger } from '@/components/search';
@@ -30,7 +30,34 @@ export default async function Layout({
   const allowedUrls = new Set(
     ALLOWED_SECTIONS.map((section) => `${docsUrl}/${section}`)
   );
-  const collectUrls = (node: (typeof fullTree.children)[number]): string[] => {
+  const excludedApiManagement = `${docsUrl}/api/management`;
+  const isExcluded = (node: PageTree.Node): boolean => {
+    if (node.type === 'page') {
+      return (
+        node.url === excludedApiManagement ||
+        node.url.startsWith(`${excludedApiManagement}/`)
+      );
+    }
+    if (node.type === 'folder') {
+      return (
+        node.$id === 'management' || node.$id?.endsWith('/management') === true
+      );
+    }
+    return false;
+  };
+  const prune = (node: PageTree.Node): PageTree.Node | null => {
+    if (node.type === 'separator') return node;
+    if (isExcluded(node)) return null;
+    if (node.type === 'page') return node;
+    const index =
+      node.index && !isExcluded(node.index) ? node.index : undefined;
+    const children = node.children
+      .map(prune)
+      .filter((child): child is PageTree.Node => child !== null);
+    if (!index && children.length === 0) return null;
+    return { ...node, index, children };
+  };
+  const collectUrls = (node: PageTree.Node): string[] => {
     if (node.type === 'page') return [node.url];
     if (node.type === 'separator') return [];
     return [
@@ -40,10 +67,13 @@ export default async function Layout({
   };
   const tree = {
     ...fullTree,
-    children: fullTree.children.filter((node) => {
-      if (node.type !== 'folder') return false;
-      return collectUrls(node).some((url) => allowedUrls.has(url));
-    }),
+    children: fullTree.children
+      .map(prune)
+      .filter(
+        (node): node is PageTree.Folder =>
+          node?.type === 'folder' &&
+          collectUrls(node).some((url) => allowedUrls.has(url))
+      ),
   };
   const tabs = tree.children
     .filter((node) => node.type === 'folder')
@@ -75,7 +105,6 @@ export default async function Layout({
     >
 
       {children}
-      <Footer lang={lang} />
       {/* AI feature temporarily disabled */}
       {/* <AISearchTrigger /> */}
     </DocsLayout>
