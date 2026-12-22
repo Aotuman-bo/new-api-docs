@@ -3,7 +3,7 @@
   "info": {
     "title": "国外版万相视频创建",
     "version": "1.0.0",
-    "description": "阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。\n\n视频创建接口 POST 地址：`/intl/api/v1/services/aigc/video-generation/video-synthesis`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n- `X-DashScope-Async: enable`（异步任务必须开启）\n\n任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。"
+    "description": "阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。\n\n视频创建接口 POST 地址：`/intl/api/v1/services/aigc/video-generation/video-synthesis`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n\n任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。"
   },
   "tags": [
     {
@@ -26,7 +26,7 @@
           "视频（Videos）/万相格式"
         ],
         "summary": "国外版万相视频创建",
-        "description": "阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。\n\n视频创建接口 POST 地址：`/intl/api/v1/services/aigc/video-generation/video-synthesis`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n- `X-DashScope-Async: enable`（异步任务必须开启）\n\n任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。",
+        "description": "阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。\n\n视频创建接口 POST 地址：`/intl/api/v1/services/aigc/video-generation/video-synthesis`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n\n任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。",
         "operationId": "createWanVideoIntl",
         "parameters": [
           {
