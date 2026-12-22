@@ -57,75 +57,159 @@
                       "wan2.6-t2i"
                     ]
                   },
-                  "prompt": {
-                    "type": "string",
-                    "description": "图像生成提示词。",
-                    "examples": [
-                      "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "messages": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string",
+                              "description": "消息角色，固定为 `user`。",
+                              "enum": [
+                                "user"
+                              ],
+                              "examples": [
+                                "user"
+                              ]
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string",
+                                    "description": "正向提示词。",
+                                    "examples": [
+                                      "一间有着精致窗户的花店，漂亮的木质门，摆放着花朵"
+                                    ]
+                                  },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "参考图片 URL 或 Base64。"
+                                  }
+                                },
+                                "x-apifox-orders": [
+                                  "text",
+                                  "image"
+                                ]
+                              },
+                              "description": "消息内容数组。"
+                            }
+                          },
+                          "x-apifox-orders": [
+                            "role",
+                            "content"
+                          ]
+                        },
+                        "description": "请求内容数组，当前仅支持单轮对话。"
+                      }
+                    },
+                    "description": "输入基本信息。",
+                    "required": [
+                      "messages"
+                    ],
+                    "x-apifox-orders": [
+                      "messages"
                     ]
                   },
-                  "image": {
-                    "type": "string",
-                    "description": "参考图片 URL 或 Base64（图生图场景使用）。",
-                    "examples": [
-                      "https://example.com/image.jpg"
-                    ]
-                  },
-                  "size": {
-                    "type": "string",
-                    "description": "输出图片尺寸，例如 `1024*1024`、`1280*1280`。",
-                    "examples": [
-                      "1280*1280"
-                    ]
-                  },
-                  "n": {
-                    "type": "integer",
-                    "description": "生成图片数量，默认 `1`。",
-                    "examples": [
-                      1
-                    ]
-                  },
-                  "negative_prompt": {
-                    "type": "string",
-                    "description": "反向提示词，描述不希望出现的内容。"
-                  },
-                  "watermark": {
-                    "type": "boolean",
-                    "description": "是否添加水印，默认 `false`。",
-                    "examples": [
-                      false
-                    ]
-                  },
-                  "seed": {
-                    "type": "integer",
-                    "description": "随机种子。",
-                    "examples": [
-                      12345
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "negative_prompt": {
+                        "type": "string",
+                        "description": "反向提示词。",
+                        "examples": [
+                          ""
+                        ]
+                      },
+                      "size": {
+                        "type": "string",
+                        "description": "输出图像分辨率，格式为 `宽*高`，默认 `1280*1280`。",
+                        "examples": [
+                          "1280*1280"
+                        ]
+                      },
+                      "n": {
+                        "type": "integer",
+                        "description": "生成图片数量，取值范围 1~4，默认 4。",
+                        "examples": [
+                          1
+                        ]
+                      },
+                      "prompt_extend": {
+                        "type": "boolean",
+                        "description": "是否开启提示词智能改写，默认 `true`。",
+                        "examples": [
+                          true
+                        ]
+                      },
+                      "watermark": {
+                        "type": "boolean",
+                        "description": "是否添加水印，默认 `false`。",
+                        "examples": [
+                          false
+                        ]
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "description": "随机种子，取值范围 [0, 2147483647]。"
+                      },
+                      "enable_interleave": {
+                        "type": "boolean",
+                        "description": "是否开启图文交错输出（wan2.6-image）。",
+                        "examples": [
+                          false
+                        ]
+                      }
+                    },
+                    "description": "图像处理参数。",
+                    "x-apifox-orders": [
+                      "negative_prompt",
+                      "size",
+                      "n",
+                      "prompt_extend",
+                      "watermark",
+                      "seed",
+                      "enable_interleave"
                     ]
                   }
                 },
-                "description": "万相图像生成异步任务请求，参考阿里云百炼万相接口。",
+                "description": "万相图像生成异步任务请求，字段与阿里云百炼官方请求体保持一致。",
                 "required": [
                   "model",
-                  "prompt"
+                  "input"
                 ],
                 "x-apifox-orders": [
                   "model",
-                  "prompt",
-                  "image",
-                  "size",
-                  "n",
-                  "negative_prompt",
-                  "watermark",
-                  "seed"
+                  "input",
+                  "parameters"
                 ]
               },
               "example": {
                 "model": "wan2.6-t2i",
-                "prompt": "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光",
-                "size": "1280*1280",
-                "n": 1,
-                "watermark": false
+                "input": {
+                  "messages": [
+                    {
+                      "role": "user",
+                      "content": [
+                        {
+                          "text": "一间有着精致窗户的花店，漂亮的木质门，摆放着花朵"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "parameters": {
+                  "prompt_extend": true,
+                  "watermark": false,
+                  "n": 1,
+                  "negative_prompt": "",
+                  "size": "1280*1280"
+                }
               }
             }
           }
@@ -143,49 +227,49 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "request_id": {
-                      "type": "string",
-                      "description": "请求 ID，便于追踪问题。",
-                      "examples": [
-                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                      ]
-                    },
                     "output": {
                       "type": "object",
                       "properties": {
-                        "task_id": {
-                          "type": "string",
-                          "description": "任务 ID，用于查询任务状态。",
-                          "examples": [
-                            "86ecf553-d340-4e21-af6e-a13c5ad4286c"
-                          ]
-                        },
                         "task_status": {
                           "type": "string",
-                          "description": "任务状态，创建成功时为 `PENDING`。",
+                          "description": "任务状态。",
                           "examples": [
                             "PENDING"
+                          ]
+                        },
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务 ID。",
+                          "examples": [
+                            "0385dc79-5ff8-4d82-bcb6-xxxxxx"
                           ]
                         }
                       },
                       "description": "任务输出信息。",
                       "x-apifox-orders": [
-                        "task_id",
-                        "task_status"
+                        "task_status",
+                        "task_id"
+                      ]
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求 ID。",
+                      "examples": [
+                        "4909100c-7b5a-9f92-bfe5-xxxxxx"
                       ]
                     }
                   },
                   "x-apifox-orders": [
-                    "request_id",
-                    "output"
+                    "output",
+                    "request_id"
                   ]
                 },
                 "example": {
-                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "output": {
-                    "task_id": "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    "task_status": "PENDING"
-                  }
+                    "task_status": "PENDING",
+                    "task_id": "0385dc79-5ff8-4d82-bcb6-xxxxxx"
+                  },
+                  "request_id": "4909100c-7b5a-9f92-bfe5-xxxxxx"
                 }
               }
             }

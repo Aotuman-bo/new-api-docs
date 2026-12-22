@@ -21,22 +21,39 @@ _openapi:
 
 请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
 
-### 响应示例
+### 返回结构
 
 ```json
 {
-  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "request_id": "2ddf53fa-699a-4267-9446-xxxxxx",
   "output": {
-    "task_id": "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "task_id": "3cd3fa4e-53ee-4136-9cab-xxxxxx",
     "task_status": "SUCCEEDED",
-    "results": [
+    "submit_time": "2025-12-18 20:03:01.802",
+    "scheduled_time": "2025-12-18 20:03:01.834",
+    "end_time": "2025-12-18 20:03:29.260",
+    "finished": true,
+    "choices": [
       {
-        "url": "https://example.com/generated-image.png"
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "image": "https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/xxx.png?Expires=xxx",
+              "type": "image"
+            }
+          ]
+        }
       }
     ]
   },
   "usage": {
-    "image_count": 1
+    "size": "1280*1280",
+    "total_tokens": 0,
+    "image_count": 1,
+    "output_tokens": 0,
+    "input_tokens": 0
   }
 }
 ```

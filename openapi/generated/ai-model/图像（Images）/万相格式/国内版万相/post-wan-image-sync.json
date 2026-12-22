@@ -56,10 +56,9 @@
                           "properties": {
                             "role": {
                               "type": "string",
-                              "description": "消息角色。",
+                              "description": "消息角色，固定为 `user`。",
                               "enum": [
-                                "user",
-                                "assistant"
+                                "user"
                               ],
                               "examples": [
                                 "user"
@@ -72,17 +71,14 @@
                                 "properties": {
                                   "text": {
                                     "type": "string",
-                                    "description": "文本提示词。",
+                                    "description": "提示词。",
                                     "examples": [
-                                      "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+                                      "一间有着精致窗户的花店，漂亮的木质门，摆放着花朵"
                                     ]
                                   },
                                   "image": {
                                     "type": "string",
-                                    "description": "参考图片 URL 或 Base64（图生图场景使用）。",
-                                    "examples": [
-                                      "https://example.com/image.jpg"
-                                    ]
+                                    "description": "参考图片 URL 或 Base64。"
                                   }
                                 },
                                 "x-apifox-orders": [
@@ -90,7 +86,7 @@
                                   "image"
                                 ]
                               },
-                              "description": "消息内容列表。"
+                              "description": "消息内容数组，元素为 `text` 或 `image` 对象。"
                             }
                           },
                           "x-apifox-orders": [
@@ -98,7 +94,7 @@
                             "content"
                           ]
                         },
-                        "description": "对话消息列表，包含提示词与参考图片。"
+                        "description": "对话消息列表，仅支持单轮对话。"
                       }
                     },
                     "description": "输入参数。",
@@ -114,14 +110,14 @@
                     "properties": {
                       "size": {
                         "type": "string",
-                        "description": "输出图片尺寸，例如 `1280*1280`。",
+                        "description": "图像尺寸，支持 `1K`、`2K` 或 `宽*高`。",
                         "examples": [
-                          "1280*1280"
+                          "2K"
                         ]
                       },
                       "n": {
                         "type": "integer",
-                        "description": "生成图片数量，默认 `1`。",
+                        "description": "生成图片数量。",
                         "examples": [
                           1
                         ]
@@ -133,12 +129,20 @@
                           false
                         ]
                       },
+                      "thinking_mode": {
+                        "type": "boolean",
+                        "description": "是否开启思考模式，默认 `true`。",
+                        "examples": [
+                          true
+                        ]
+                      },
+                      "enable_sequential": {
+                        "type": "boolean",
+                        "description": "是否开启组图输出，默认 `false`。"
+                      },
                       "seed": {
                         "type": "integer",
-                        "description": "随机种子。",
-                        "examples": [
-                          12345
-                        ]
+                        "description": "随机种子，取值范围 [0, 2147483647]。"
                       }
                     },
                     "description": "生成参数。",
@@ -146,11 +150,13 @@
                       "size",
                       "n",
                       "watermark",
+                      "thinking_mode",
+                      "enable_sequential",
                       "seed"
                     ]
                   }
                 },
-                "description": "阿里云百炼万相同步图像生成请求，字段与官方请求体保持一致。",
+                "description": "万相同步图像生成请求，字段与阿里云百炼官方请求体保持一致。",
                 "required": [
                   "model",
                   "input"
@@ -169,16 +175,17 @@
                       "role": "user",
                       "content": [
                         {
-                          "text": "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+                          "text": "一间有着精致窗户的花店，漂亮的木质门，摆放着花朵"
                         }
                       ]
                     }
                   ]
                 },
                 "parameters": {
-                  "size": "1280*1280",
+                  "size": "2K",
                   "n": 1,
-                  "watermark": false
+                  "watermark": false,
+                  "thinking_mode": true
                 }
               }
             }
@@ -197,13 +204,6 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "request_id": {
-                      "type": "string",
-                      "description": "请求 ID，便于追踪问题。",
-                      "examples": [
-                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                      ]
-                    },
                     "output": {
                       "type": "object",
                       "properties": {
@@ -222,13 +222,6 @@
                               "message": {
                                 "type": "object",
                                 "properties": {
-                                  "role": {
-                                    "type": "string",
-                                    "description": "消息角色。",
-                                    "examples": [
-                                      "assistant"
-                                    ]
-                                  },
                                   "content": {
                                     "type": "array",
                                     "items": {
@@ -236,23 +229,38 @@
                                       "properties": {
                                         "image": {
                                           "type": "string",
-                                          "description": "生成图片的 URL。",
+                                          "description": "生成图像的 URL。",
                                           "examples": [
-                                            "https://example.com/generated-image.png"
+                                            "https://dashscope-xxx.oss-xxx.aliyuncs.com/xxx.png?Expires=xxx"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "输出类型。",
+                                          "examples": [
+                                            "image"
                                           ]
                                         }
                                       },
                                       "x-apifox-orders": [
-                                        "image"
+                                        "image",
+                                        "type"
                                       ]
                                     },
-                                    "description": "消息内容列表。"
+                                    "description": "消息内容数组。"
+                                  },
+                                  "role": {
+                                    "type": "string",
+                                    "description": "消息角色。",
+                                    "examples": [
+                                      "assistant"
+                                    ]
                                   }
                                 },
                                 "description": "模型返回的消息。",
                                 "x-apifox-orders": [
-                                  "role",
-                                  "content"
+                                  "content",
+                                  "role"
                                 ]
                               }
                             },
@@ -261,12 +269,20 @@
                               "message"
                             ]
                           },
-                          "description": "生成结果列表。"
+                          "description": "模型生成的输出内容。"
+                        },
+                        "finished": {
+                          "type": "boolean",
+                          "description": "任务是否结束。",
+                          "examples": [
+                            true
+                          ]
                         }
                       },
                       "description": "生成结果。",
                       "x-apifox-orders": [
-                        "choices"
+                        "choices",
+                        "finished"
                       ]
                     },
                     "usage": {
@@ -274,62 +290,99 @@
                       "properties": {
                         "image_count": {
                           "type": "integer",
-                          "description": "生成的图片数量。",
+                          "description": "生成图像的张数。",
                           "examples": [
                             1
                           ]
                         },
-                        "width": {
+                        "input_tokens": {
                           "type": "integer",
-                          "description": "图片宽度（像素）。",
+                          "description": "输入 token。",
                           "examples": [
-                            1280
+                            10867
                           ]
                         },
-                        "height": {
+                        "output_tokens": {
                           "type": "integer",
-                          "description": "图片高度（像素）。",
+                          "description": "输出 token。",
                           "examples": [
-                            1280
+                            2
+                          ]
+                        },
+                        "size": {
+                          "type": "string",
+                          "description": "生成的图像分辨率。",
+                          "examples": [
+                            "1488*704"
+                          ]
+                        },
+                        "total_tokens": {
+                          "type": "integer",
+                          "description": "总 token。",
+                          "examples": [
+                            10869
                           ]
                         }
                       },
-                      "description": "用量信息。",
+                      "description": "输出信息统计。",
                       "x-apifox-orders": [
                         "image_count",
-                        "width",
-                        "height"
+                        "input_tokens",
+                        "output_tokens",
+                        "size",
+                        "total_tokens"
                       ]
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。",
+                      "examples": [
+                        "71dfc3c6-f796-9972-97e4-bc4efc4faxxx"
+                      ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。"
                     }
                   },
                   "x-apifox-orders": [
-                    "request_id",
                     "output",
-                    "usage"
+                    "usage",
+                    "request_id",
+                    "code",
+                    "message"
                   ]
                 },
                 "example": {
-                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "output": {
                     "choices": [
                       {
                         "finish_reason": "stop",
                         "message": {
-                          "role": "assistant",
                           "content": [
                             {
-                              "image": "https://example.com/generated-image.png"
+                              "image": "https://dashscope-xxx.oss-xxx.aliyuncs.com/xxx.png?Expires=xxx",
+                              "type": "image"
                             }
-                          ]
+                          ],
+                          "role": "assistant"
                         }
                       }
-                    ]
+                    ],
+                    "finished": true
                   },
                   "usage": {
                     "image_count": 1,
-                    "width": 1280,
-                    "height": 1280
-                  }
+                    "input_tokens": 10867,
+                    "output_tokens": 2,
+                    "size": "1488*704",
+                    "total_tokens": 10869
+                  },
+                  "request_id": "71dfc3c6-f796-9972-97e4-bc4efc4faxxx"
                 }
               }
             }

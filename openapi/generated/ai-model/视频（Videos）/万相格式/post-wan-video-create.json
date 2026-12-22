@@ -52,9 +52,9 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型名称，例如 `wan2.5-t2v-preview`、`wan2.2-t2v-plus`、`wan2.6-t2v`。",
+                    "description": "模型名称，例如 `wan2.7-t2v-2026-06-12`。",
                     "examples": [
-                      "wan2.5-t2v-preview"
+                      "wan2.7-t2v-2026-06-12"
                     ]
                   },
                   "input": {
@@ -62,25 +62,21 @@
                     "properties": {
                       "prompt": {
                         "type": "string",
-                        "description": "视频描述提示词。",
+                        "description": "视频描述提示词，长度不超过 5000 字符。",
                         "examples": [
-                          "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰"
-                        ]
-                      },
-                      "img_url": {
-                        "type": "string",
-                        "description": "首帧图像 URL（图生视频时使用）。",
-                        "examples": [
-                          "https://example.com/first-frame.jpg"
+                          "一只小猫在月光下奔跑"
                         ]
                       },
                       "negative_prompt": {
                         "type": "string",
-                        "description": "反向提示词，描述不希望出现的内容。"
+                        "description": "反向提示词，描述不希望出现的内容，长度不超过 500 字符。",
+                        "examples": [
+                          "花朵"
+                        ]
                       },
                       "audio_url": {
                         "type": "string",
-                        "description": "音频 URL（部分模型支持）。"
+                        "description": "音频 URL，支持 wav、mp3，时长 2~30 秒，大小不超过 15MB。"
                       }
                     },
                     "description": "输入参数。",
@@ -89,7 +85,6 @@
                     ],
                     "x-apifox-orders": [
                       "prompt",
-                      "img_url",
                       "negative_prompt",
                       "audio_url"
                     ]
@@ -99,26 +94,39 @@
                     "properties": {
                       "resolution": {
                         "type": "string",
-                        "description": "视频分辨率。",
+                        "description": "视频分辨率，默认 `1080P`。",
                         "enum": [
-                          "480P",
                           "720P",
                           "1080P"
                         ],
                         "examples": [
-                          "1080P"
+                          "720P"
+                        ]
+                      },
+                      "ratio": {
+                        "type": "string",
+                        "description": "视频宽高比，默认 `16:9`。",
+                        "enum": [
+                          "16:9",
+                          "9:16",
+                          "1:1",
+                          "4:3",
+                          "3:4"
+                        ],
+                        "examples": [
+                          "16:9"
                         ]
                       },
                       "duration": {
                         "type": "integer",
-                        "description": "视频时长（秒），通常为 5 或 10。",
+                        "description": "视频时长（秒），取值范围 [2, 15]，默认 5。",
                         "examples": [
-                          5
+                          15
                         ]
                       },
                       "prompt_extend": {
                         "type": "boolean",
-                        "description": "是否开启智能提示词改写，默认 `true`。",
+                        "description": "是否开启提示词智能改写，默认 `true`。",
                         "examples": [
                           true
                         ]
@@ -127,20 +135,18 @@
                         "type": "boolean",
                         "description": "是否添加水印，默认 `false`。",
                         "examples": [
-                          false
+                          true
                         ]
                       },
                       "seed": {
                         "type": "integer",
-                        "description": "随机种子。",
-                        "examples": [
-                          12345
-                        ]
+                        "description": "随机种子，取值范围 [0, 2147483647]。"
                       }
                     },
                     "description": "生成参数。",
                     "x-apifox-orders": [
                       "resolution",
+                      "ratio",
                       "duration",
                       "prompt_extend",
                       "watermark",
@@ -148,7 +154,7 @@
                     ]
                   }
                 },
-                "description": "万相视频生成请求，字段与阿里云百炼官方请求体保持一致。",
+                "description": "万相文生视频请求，字段与阿里云百炼官方请求体保持一致。",
                 "required": [
                   "model",
                   "input"
@@ -160,15 +166,14 @@
                 ]
               },
               "example": {
-                "model": "wan2.5-t2v-preview",
+                "model": "wan2.7-t2v-2026-06-12",
                 "input": {
-                  "prompt": "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰"
+                  "prompt": "一只小猫在月光下奔跑",
+                  "negative_prompt": "花朵"
                 },
                 "parameters": {
-                  "resolution": "1080P",
-                  "duration": 5,
-                  "prompt_extend": true,
-                  "watermark": false
+                  "resolution": "720P",
+                  "ratio": "16:9"
                 }
               }
             }
@@ -187,49 +192,49 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "request_id": {
-                      "type": "string",
-                      "description": "请求 ID，便于追踪问题。",
-                      "examples": [
-                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                      ]
-                    },
                     "output": {
                       "type": "object",
                       "properties": {
-                        "task_id": {
-                          "type": "string",
-                          "description": "任务 ID，用于查询任务状态。",
-                          "examples": [
-                            "86ecf553-d340-4e21-af6e-a13c5ad4286c"
-                          ]
-                        },
                         "task_status": {
                           "type": "string",
-                          "description": "任务状态，创建成功时为 `PENDING`。",
+                          "description": "任务状态。",
                           "examples": [
                             "PENDING"
+                          ]
+                        },
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务 ID。",
+                          "examples": [
+                            "0385dc79-5ff8-4d82-bcb6-xxxxxx"
                           ]
                         }
                       },
                       "description": "任务输出信息。",
                       "x-apifox-orders": [
-                        "task_id",
-                        "task_status"
+                        "task_status",
+                        "task_id"
+                      ]
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求 ID。",
+                      "examples": [
+                        "4909100c-7b5a-9f92-bfe5-xxxxxx"
                       ]
                     }
                   },
                   "x-apifox-orders": [
-                    "request_id",
-                    "output"
+                    "output",
+                    "request_id"
                   ]
                 },
                 "example": {
-                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "output": {
-                    "task_id": "86ecf553-d340-4e21-af6e-a13c5ad4286c",
-                    "task_status": "PENDING"
-                  }
+                    "task_status": "PENDING",
+                    "task_id": "0385dc79-5ff8-4d82-bcb6-xxxxxx"
+                  },
+                  "request_id": "4909100c-7b5a-9f92-bfe5-xxxxxx"
                 }
               }
             }

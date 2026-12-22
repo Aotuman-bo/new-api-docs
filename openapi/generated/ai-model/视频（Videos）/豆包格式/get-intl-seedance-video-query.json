@@ -56,14 +56,14 @@
                       "type": "string",
                       "description": "任务 ID。",
                       "examples": [
-                        "cgt-20250518-123456"
+                        "<TASK_ID>"
                       ]
                     },
                     "model": {
                       "type": "string",
-                      "description": "模型 ID。",
+                      "description": "实际使用的模型 ID。",
                       "examples": [
-                        "doubao-seedance-1-0-pro-250528"
+                        "doubao-seedance-2-5-260628"
                       ]
                     },
                     "status": {
@@ -74,7 +74,7 @@
                         "running",
                         "succeeded",
                         "failed",
-                        "cancelled"
+                        "expired"
                       ],
                       "examples": [
                         "succeeded"
@@ -85,14 +85,14 @@
                       "properties": {
                         "video_url": {
                           "type": "string",
-                          "description": "生成视频的 URL。",
+                          "description": "生成视频下载链接。",
                           "examples": [
-                            "https://example.com/generated-video.mp4"
+                            "<VIDEO_URL>"
                           ]
                         },
                         "last_frame_url": {
                           "type": "string",
-                          "description": "视频最后一帧图片的 URL（开启 `return_last_frame` 时返回）。"
+                          "description": "尾帧图链接（配合 `return_last_frame` 返回）。"
                         }
                       },
                       "description": "生成结果内容。",
@@ -106,16 +106,16 @@
                       "properties": {
                         "completion_tokens": {
                           "type": "integer",
-                          "description": "消耗的 completion tokens。",
+                          "description": "消耗 token。",
                           "examples": [
-                            103680
+                            246840
                           ]
                         },
                         "total_tokens": {
                           "type": "integer",
-                          "description": "消耗的总 tokens。",
+                          "description": "总 token。",
                           "examples": [
-                            103680
+                            246840
                           ]
                         }
                       },
@@ -123,6 +123,62 @@
                       "x-apifox-orders": [
                         "completion_tokens",
                         "total_tokens"
+                      ]
+                    },
+                    "created_at": {
+                      "type": "integer",
+                      "description": "创建时间戳（秒）。",
+                      "examples": [
+                        1765510475
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "integer",
+                      "description": "更新时间戳（秒）。",
+                      "examples": [
+                        1765510559
+                      ]
+                    },
+                    "resolution": {
+                      "type": "string",
+                      "description": "输出分辨率。",
+                      "examples": [
+                        "1080p"
+                      ]
+                    },
+                    "ratio": {
+                      "type": "string",
+                      "description": "输出宽高比。",
+                      "examples": [
+                        "16:9"
+                      ]
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "description": "输出时长（秒）。",
+                      "examples": [
+                        5
+                      ]
+                    },
+                    "framespersecond": {
+                      "type": "integer",
+                      "description": "帧率。",
+                      "examples": [
+                        24
+                      ]
+                    },
+                    "service_tier": {
+                      "type": "string",
+                      "description": "服务等级。",
+                      "examples": [
+                        "default"
+                      ]
+                    },
+                    "execution_expires_after": {
+                      "type": "integer",
+                      "description": "结果过期时间（秒）。",
+                      "examples": [
+                        172800
                       ]
                     },
                     "error": {
@@ -137,45 +193,10 @@
                           "description": "错误信息。"
                         }
                       },
-                      "description": "任务失败时返回的错误信息。",
+                      "description": "失败时返回的错误信息。",
                       "x-apifox-orders": [
                         "code",
                         "message"
-                      ]
-                    },
-                    "resolution": {
-                      "type": "string",
-                      "description": "视频分辨率。",
-                      "examples": [
-                        "720p"
-                      ]
-                    },
-                    "ratio": {
-                      "type": "string",
-                      "description": "视频宽高比。",
-                      "examples": [
-                        "16:9"
-                      ]
-                    },
-                    "duration": {
-                      "type": "integer",
-                      "description": "视频时长（秒）。",
-                      "examples": [
-                        5
-                      ]
-                    },
-                    "created_at": {
-                      "type": "integer",
-                      "description": "任务创建时间（Unix 时间戳，秒）。",
-                      "examples": [
-                        1747567890
-                      ]
-                    },
-                    "updated_at": {
-                      "type": "integer",
-                      "description": "任务更新时间（Unix 时间戳，秒）。",
-                      "examples": [
-                        1747567965
                       ]
                     }
                   },
@@ -185,30 +206,36 @@
                     "status",
                     "content",
                     "usage",
-                    "error",
+                    "created_at",
+                    "updated_at",
                     "resolution",
                     "ratio",
                     "duration",
-                    "created_at",
-                    "updated_at"
+                    "framespersecond",
+                    "service_tier",
+                    "execution_expires_after",
+                    "error"
                   ]
                 },
                 "example": {
-                  "id": "cgt-20250518-123456",
-                  "model": "doubao-seedance-1-0-pro-250528",
+                  "id": "<TASK_ID>",
+                  "model": "doubao-seedance-2-5-260628",
                   "status": "succeeded",
                   "content": {
-                    "video_url": "https://example.com/generated-video.mp4"
+                    "video_url": "<VIDEO_URL>"
                   },
                   "usage": {
-                    "completion_tokens": 103680,
-                    "total_tokens": 103680
+                    "completion_tokens": 246840,
+                    "total_tokens": 246840
                   },
-                  "resolution": "720p",
+                  "created_at": 1765510475,
+                  "updated_at": 1765510559,
+                  "resolution": "1080p",
                   "ratio": "16:9",
                   "duration": 5,
-                  "created_at": 1747567890,
-                  "updated_at": 1747567965
+                  "framespersecond": 24,
+                  "service_tier": "default",
+                  "execution_expires_after": 172800
                 }
               }
             }

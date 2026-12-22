@@ -54,9 +54,9 @@
                   "properties": {
                     "request_id": {
                       "type": "string",
-                      "description": "请求 ID，便于追踪问题。",
+                      "description": "请求唯一标识。",
                       "examples": [
-                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        "2ddf53fa-699a-4267-9446-xxxxxx"
                       ]
                     },
                     "output": {
@@ -66,7 +66,7 @@
                           "type": "string",
                           "description": "任务 ID。",
                           "examples": [
-                            "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                            "3cd3fa4e-53ee-4136-9cab-xxxxxx"
                           ]
                         },
                         "task_status": {
@@ -84,34 +84,97 @@
                             "SUCCEEDED"
                           ]
                         },
-                        "results": {
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。",
+                          "examples": [
+                            "2025-12-18 20:03:01.802"
+                          ]
+                        },
+                        "scheduled_time": {
+                          "type": "string",
+                          "description": "任务执行时间。",
+                          "examples": [
+                            "2025-12-18 20:03:01.834"
+                          ]
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务完成时间。",
+                          "examples": [
+                            "2025-12-18 20:03:29.260"
+                          ]
+                        },
+                        "finished": {
+                          "type": "boolean",
+                          "description": "任务是否结束。",
+                          "examples": [
+                            true
+                          ]
+                        },
+                        "choices": {
                           "type": "array",
                           "items": {
                             "type": "object",
                             "properties": {
-                              "url": {
+                              "finish_reason": {
                                 "type": "string",
-                                "description": "生成图片的 URL。",
+                                "description": "任务停止原因。",
                                 "examples": [
-                                  "https://example.com/generated-image.png"
+                                  "stop"
                                 ]
                               },
-                              "orig_prompt": {
-                                "type": "string",
-                                "description": "原始提示词。"
-                              },
-                              "actual_prompt": {
-                                "type": "string",
-                                "description": "实际生效的提示词。"
+                              "message": {
+                                "type": "object",
+                                "properties": {
+                                  "role": {
+                                    "type": "string",
+                                    "description": "消息角色，固定为 `assistant`。",
+                                    "examples": [
+                                      "assistant"
+                                    ]
+                                  },
+                                  "content": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "image": {
+                                          "type": "string",
+                                          "description": "生成图像的 URL，有效期 24 小时。",
+                                          "examples": [
+                                            "https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/xxx.png?Expires=xxx"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "输出类型。",
+                                          "examples": [
+                                            "image"
+                                          ]
+                                        }
+                                      },
+                                      "x-apifox-orders": [
+                                        "image",
+                                        "type"
+                                      ]
+                                    },
+                                    "description": "模型生成的内容数组。"
+                                  }
+                                },
+                                "description": "模型返回的消息。",
+                                "x-apifox-orders": [
+                                  "role",
+                                  "content"
+                                ]
                               }
                             },
                             "x-apifox-orders": [
-                              "url",
-                              "orig_prompt",
-                              "actual_prompt"
+                              "finish_reason",
+                              "message"
                             ]
                           },
-                          "description": "生成的图片结果列表。"
+                          "description": "模型生成的输出内容。"
                         },
                         "code": {
                           "type": "string",
@@ -126,7 +189,11 @@
                       "x-apifox-orders": [
                         "task_id",
                         "task_status",
-                        "results",
+                        "submit_time",
+                        "scheduled_time",
+                        "end_time",
+                        "finished",
+                        "choices",
                         "code",
                         "message"
                       ]
@@ -134,39 +201,98 @@
                     "usage": {
                       "type": "object",
                       "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "生成的图像分辨率。",
+                          "examples": [
+                            "1280*1280"
+                          ]
+                        },
+                        "total_tokens": {
+                          "type": "integer",
+                          "description": "总 token。",
+                          "examples": [
+                            0
+                          ]
+                        },
                         "image_count": {
                           "type": "integer",
-                          "description": "生成的图片数量。",
+                          "description": "生成图像的张数。",
                           "examples": [
                             1
                           ]
+                        },
+                        "output_tokens": {
+                          "type": "integer",
+                          "description": "输出 token。",
+                          "examples": [
+                            0
+                          ]
+                        },
+                        "input_tokens": {
+                          "type": "integer",
+                          "description": "输入 token。",
+                          "examples": [
+                            0
+                          ]
                         }
                       },
-                      "description": "用量信息。",
+                      "description": "输出信息统计。",
                       "x-apifox-orders": [
-                        "image_count"
+                        "size",
+                        "total_tokens",
+                        "image_count",
+                        "output_tokens",
+                        "input_tokens"
                       ]
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。"
                     }
                   },
                   "x-apifox-orders": [
                     "request_id",
                     "output",
-                    "usage"
+                    "usage",
+                    "code",
+                    "message"
                   ]
                 },
                 "example": {
-                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "request_id": "2ddf53fa-699a-4267-9446-xxxxxx",
                   "output": {
-                    "task_id": "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "task_id": "3cd3fa4e-53ee-4136-9cab-xxxxxx",
                     "task_status": "SUCCEEDED",
-                    "results": [
+                    "submit_time": "2025-12-18 20:03:01.802",
+                    "scheduled_time": "2025-12-18 20:03:01.834",
+                    "end_time": "2025-12-18 20:03:29.260",
+                    "finished": true,
+                    "choices": [
                       {
-                        "url": "https://example.com/generated-image.png"
+                        "finish_reason": "stop",
+                        "message": {
+                          "role": "assistant",
+                          "content": [
+                            {
+                              "image": "https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/xxx.png?Expires=xxx",
+                              "type": "image"
+                            }
+                          ]
+                        }
                       }
                     ]
                   },
                   "usage": {
-                    "image_count": 1
+                    "size": "1280*1280",
+                    "total_tokens": 0,
+                    "image_count": 1,
+                    "output_tokens": 0,
+                    "input_tokens": 0
                   }
                 }
               }

@@ -21,34 +21,34 @@ _openapi:
 
 请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
 
-### 请求示例
+### 请求体
 
 ```json
 {
-  "model": "doubao-seedream-4-0-250828",
-  "prompt": "星际穿越，黑洞吞噬星球，电影级质感",
+  "model": "doubao-seedream-5-0-260128",
+  "prompt": "充满活力的特写编辑肖像，工作室灯光效果强烈。",
   "size": "2K",
-  "response_format": "url",
+  "output_format": "png",
   "watermark": false
 }
 ```
 
-### 响应示例
+### 返回结构
 
 ```json
 {
-  "model": "doubao-seedream-4-0-250828",
-  "created": 1759164000,
+  "model": "doubao-seedream-5-0-260128",
+  "created": 1757321139,
   "data": [
     {
-      "url": "https://example.com/generated-image.png",
-      "size": "2048x2048"
+      "url": "https://...",
+      "size": "3104x1312"
     }
   ],
   "usage": {
     "generated_images": 1,
-    "output_tokens": 16384,
-    "total_tokens": 16384
+    "output_tokens": 0,
+    "total_tokens": 0
   }
 }
 ```

@@ -25,28 +25,35 @@ _openapi:
 
 返回内容和官方一致。
 
-### 请求示例
+### 请求体
 
 ```json
 {
-  "model": "doubao-seedance-1-0-pro-250528",
+  "model": "doubao-seedance-2-6-261215",
   "content": [
     {
       "type": "text",
-      "text": "一只猫在草地上奔跑，镜头跟随，阳光明媚"
+      "text": "女孩抱着狐狸，女孩睁开眼，温柔地看向镜头，狐狸友善地抱着，镜头缓缓拉出，女孩的头发被风吹动，可以听到风声"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png"
+      }
     }
   ],
-  "ratio": "16:9",
+  "generate_audio": true,
+  "ratio": "adaptive",
   "duration": 5,
-  "watermark": false
+  "watermark": true
 }
 ```
 
-### 响应示例
+### 返回结构
 
 ```json
 {
-  "id": "cgt-20250518-123456"
+  "id": "<TASK_ID>"
 }
 ```
 

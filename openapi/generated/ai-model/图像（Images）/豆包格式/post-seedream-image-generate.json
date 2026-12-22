@@ -38,46 +38,45 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型 ID，例如 `doubao-seedream-4-0-250828`。",
+                    "description": "模型 ID，例如 `doubao-seedream-5-0-260128`、`doubao-seedream-5-5-261028`。",
                     "examples": [
-                      "doubao-seedream-4-0-250828"
+                      "doubao-seedream-5-0-260128"
                     ]
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "图像生成提示词。",
+                    "description": "生成提示词；图层拆分场景可选。",
                     "examples": [
-                      "星际穿越，黑洞吞噬星球，电影级质感"
+                      "充满活力的特写编辑肖像，工作室灯光效果强烈。"
                     ]
                   },
                   "image": {
-                    "type": "string",
-                    "description": "参考图片 URL 或 Base64（图生图场景使用）。",
+                    "description": "参考图，支持 URL 或 Base64，可传单张或多张。",
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ],
                     "examples": [
-                      "https://example.com/image.jpg"
+                      "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png"
                     ]
                   },
                   "size": {
                     "type": "string",
-                    "description": "输出图片尺寸，例如 `2K`、`4K`、`2048x2048`。",
+                    "description": "图像尺寸，支持 `1K`、`1.5K`、`2K`、`4K` 或 `宽x高`。",
                     "examples": [
                       "2K"
                     ]
                   },
-                  "response_format": {
-                    "type": "string",
-                    "description": "返回图片格式，默认 `url`。",
-                    "enum": [
-                      "url",
-                      "b64_json"
-                    ],
-                    "examples": [
-                      "url"
-                    ]
-                  },
                   "output_format": {
                     "type": "string",
-                    "description": "输出图片文件格式。",
+                    "description": "输出图片格式。",
                     "enum": [
                       "png",
                       "jpeg"
@@ -86,30 +85,59 @@
                       "png"
                     ]
                   },
+                  "response_format": {
+                    "type": "string",
+                    "description": "返回图片方式，默认 `url`。",
+                    "enum": [
+                      "url",
+                      "b64_json"
+                    ],
+                    "examples": [
+                      "url"
+                    ]
+                  },
                   "watermark": {
                     "type": "boolean",
-                    "description": "是否添加水印，默认 `false`。",
+                    "description": "是否在右下角添加“AI 生成”水印，默认 `true`。",
                     "examples": [
                       false
                     ]
                   },
-                  "seed": {
-                    "type": "integer",
-                    "description": "随机种子。",
-                    "examples": [
-                      12345
+                  "optimize_prompt_options": {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "description": "提示词优化模式。",
+                        "enum": [
+                          "standard",
+                          "fast"
+                        ],
+                        "examples": [
+                          "standard"
+                        ]
+                      }
+                    },
+                    "description": "提示词优化配置。",
+                    "x-apifox-orders": [
+                      "mode"
                     ]
                   },
-                  "guidance_scale": {
-                    "type": "number",
-                    "description": "提示词遵循程度。",
+                  "background": {
+                    "type": "string",
+                    "description": "透明通道模式。",
+                    "enum": [
+                      "auto",
+                      "transparent",
+                      "opaque"
+                    ],
                     "examples": [
-                      2.5
+                      "auto"
                     ]
                   },
                   "sequential_image_generation": {
                     "type": "string",
-                    "description": "是否启用组图生成。",
+                    "description": "组图模式，仅 Seedream-4.0 支持。",
                     "enum": [
                       "disabled",
                       "auto"
@@ -123,7 +151,7 @@
                     "properties": {
                       "max_images": {
                         "type": "integer",
-                        "description": "组图最多生成的图片数量。",
+                        "description": "组图最多生成的图片数量，范围 [1, 15]。",
                         "examples": [
                           4
                         ]
@@ -133,6 +161,48 @@
                     "x-apifox-orders": [
                       "max_images"
                     ]
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "description": "流式输出开关，仅 Seedream-4.0 支持。",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "layer_decomposition": {
+                    "type": "boolean",
+                    "description": "图层拆分开关。",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "layer_decomposition_options": {
+                    "type": "object",
+                    "properties": {
+                      "max_images": {
+                        "type": "integer",
+                        "description": "最大输出图片总数。",
+                        "examples": [
+                          30
+                        ]
+                      },
+                      "text_recognition": {
+                        "type": "boolean",
+                        "description": "富文本 OCR 返回开关。",
+                        "examples": [
+                          false
+                        ]
+                      }
+                    },
+                    "description": "图层拆分配置。",
+                    "x-apifox-orders": [
+                      "max_images",
+                      "text_recognition"
+                    ]
+                  },
+                  "safety_identifier": {
+                    "type": "string",
+                    "description": "终端用户唯一标识。"
                   }
                 },
                 "description": "图像生成请求，字段与豆包官方请求体保持一致。",
@@ -145,20 +215,24 @@
                   "prompt",
                   "image",
                   "size",
-                  "response_format",
                   "output_format",
+                  "response_format",
                   "watermark",
-                  "seed",
-                  "guidance_scale",
+                  "optimize_prompt_options",
+                  "background",
                   "sequential_image_generation",
-                  "sequential_image_generation_options"
+                  "sequential_image_generation_options",
+                  "stream",
+                  "layer_decomposition",
+                  "layer_decomposition_options",
+                  "safety_identifier"
                 ]
               },
               "example": {
-                "model": "doubao-seedream-4-0-250828",
-                "prompt": "星际穿越，黑洞吞噬星球，电影级质感",
+                "model": "doubao-seedream-5-0-260128",
+                "prompt": "充满活力的特写编辑肖像，工作室灯光效果强烈。",
                 "size": "2K",
-                "response_format": "url",
+                "output_format": "png",
                 "watermark": false
               }
             }
@@ -181,14 +255,14 @@
                       "type": "string",
                       "description": "模型 ID。",
                       "examples": [
-                        "doubao-seedream-4-0-250828"
+                        "doubao-seedream-5-0-260128"
                       ]
                     },
                     "created": {
                       "type": "integer",
                       "description": "创建时间（Unix 时间戳，秒）。",
                       "examples": [
-                        1759164000
+                        1757321139
                       ]
                     },
                     "data": {
@@ -198,61 +272,115 @@
                         "properties": {
                           "url": {
                             "type": "string",
-                            "description": "生成图片的 URL。",
+                            "description": "图片 URL，有效期 24 小时。",
                             "examples": [
-                              "https://example.com/generated-image.png"
+                              "https://..."
                             ]
                           },
                           "b64_json": {
                             "type": "string",
-                            "description": "Base64 编码的图片数据（`response_format` 为 `b64_json` 时返回）。"
+                            "description": "Base64 编码的图片数据。"
                           },
                           "size": {
                             "type": "string",
                             "description": "图片尺寸。",
                             "examples": [
-                              "2048x2048"
+                              "3104x1312"
+                            ]
+                          },
+                          "output_format": {
+                            "type": "string",
+                            "description": "输出格式。",
+                            "examples": [
+                              "png"
+                            ]
+                          },
+                          "background": {
+                            "type": "string",
+                            "description": "实际透明度类型。"
+                          },
+                          "error": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "description": "错误码。"
+                              },
+                              "message": {
+                                "type": "string",
+                                "description": "错误信息。"
+                              }
+                            },
+                            "x-apifox-orders": [
+                              "code",
+                              "message"
                             ]
                           }
                         },
                         "x-apifox-orders": [
                           "url",
                           "b64_json",
-                          "size"
+                          "size",
+                          "output_format",
+                          "background",
+                          "error"
                         ]
                       },
-                      "description": "生成的图片列表。"
+                      "description": "图像数据数组。"
                     },
                     "usage": {
                       "type": "object",
                       "properties": {
                         "generated_images": {
                           "type": "integer",
-                          "description": "生成的图片数量。",
+                          "description": "成功生成图片张数。",
                           "examples": [
                             1
                           ]
                         },
+                        "input_images": {
+                          "type": "integer",
+                          "description": "输入模型图片张数。"
+                        },
                         "output_tokens": {
                           "type": "integer",
-                          "description": "消耗的输出 tokens。",
+                          "description": "图片花费 token。",
                           "examples": [
-                            16384
+                            0
                           ]
                         },
                         "total_tokens": {
                           "type": "integer",
-                          "description": "消耗的总 tokens。",
+                          "description": "总 token。",
                           "examples": [
-                            16384
+                            0
                           ]
                         }
                       },
                       "description": "用量信息。",
                       "x-apifox-orders": [
                         "generated_images",
+                        "input_images",
                         "output_tokens",
                         "total_tokens"
+                      ]
+                    },
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "错误码。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息。"
+                        }
+                      },
+                      "description": "顶层错误信息。",
+                      "x-apifox-orders": [
+                        "code",
+                        "message"
                       ]
                     }
                   },
@@ -260,22 +388,23 @@
                     "model",
                     "created",
                     "data",
-                    "usage"
+                    "usage",
+                    "error"
                   ]
                 },
                 "example": {
-                  "model": "doubao-seedream-4-0-250828",
-                  "created": 1759164000,
+                  "model": "doubao-seedream-5-0-260128",
+                  "created": 1757321139,
                   "data": [
                     {
-                      "url": "https://example.com/generated-image.png",
-                      "size": "2048x2048"
+                      "url": "https://...",
+                      "size": "3104x1312"
                     }
                   ],
                   "usage": {
                     "generated_images": 1,
-                    "output_tokens": 16384,
-                    "total_tokens": 16384
+                    "output_tokens": 0,
+                    "total_tokens": 0
                   }
                 }
               }

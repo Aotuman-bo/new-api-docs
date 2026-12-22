@@ -29,32 +29,31 @@ _openapi:
 
 任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。
 
-### 请求示例
+### 请求体
 
 ```json
 {
-  "model": "wan2.5-t2v-preview",
+  "model": "wan2.7-t2v-2026-06-12",
   "input": {
-    "prompt": "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰"
+    "prompt": "一只小猫在月光下奔跑",
+    "negative_prompt": "花朵"
   },
   "parameters": {
-    "resolution": "1080P",
-    "duration": 5,
-    "prompt_extend": true,
-    "watermark": false
+    "resolution": "720P",
+    "ratio": "16:9"
   }
 }
 ```
 
-### 响应示例
+### 返回结构
 
 ```json
 {
-  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
   "output": {
-    "task_id": "86ecf553-d340-4e21-af6e-a13c5ad4286c",
-    "task_status": "PENDING"
-  }
+    "task_status": "PENDING",
+    "task_id": "0385dc79-5ff8-4d82-bcb6-xxxxxx"
+  },
+  "request_id": "4909100c-7b5a-9f92-bfe5-xxxxxx"
 }
 ```
 

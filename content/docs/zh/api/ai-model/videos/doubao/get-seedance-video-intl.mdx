@@ -21,25 +21,28 @@ _openapi:
 
 请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
 
-### 响应示例
+### 返回结构
 
 ```json
 {
-  "id": "cgt-20250518-123456",
-  "model": "doubao-seedance-1-0-pro-250528",
+  "id": "<TASK_ID>",
+  "model": "doubao-seedance-2-5-260628",
   "status": "succeeded",
   "content": {
-    "video_url": "https://example.com/generated-video.mp4"
+    "video_url": "<VIDEO_URL>"
   },
   "usage": {
-    "completion_tokens": 103680,
-    "total_tokens": 103680
+    "completion_tokens": 246840,
+    "total_tokens": 246840
   },
-  "resolution": "720p",
+  "created_at": 1765510475,
+  "updated_at": 1765510559,
+  "resolution": "1080p",
   "ratio": "16:9",
   "duration": 5,
-  "created_at": 1747567890,
-  "updated_at": 1747567965
+  "framespersecond": 24,
+  "service_tier": "default",
+  "execution_expires_after": 172800
 }
 ```
 

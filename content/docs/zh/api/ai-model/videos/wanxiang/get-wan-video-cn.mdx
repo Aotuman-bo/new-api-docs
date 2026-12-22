@@ -21,24 +21,27 @@ _openapi:
 
 请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
 
-### 响应示例
+### 返回结构
 
 ```json
 {
-  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "request_id": "caa62a12-8841-41a6-8af2-xxxxxx",
   "output": {
-    "task_id": "86ecf553-d340-4e21-af6e-a13c5ad4286c",
+    "task_id": "eff1443c-ccab-4676-aad3-xxxxxx",
     "task_status": "SUCCEEDED",
-    "video_url": "https://dashscope-result-sh.oss-cn-shanghai.aliyuncs.com/xxx.mp4",
-    "orig_prompt": "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰",
-    "actual_prompt": "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰",
-    "submit_time": "2025-11-01 10:00:00.000",
-    "scheduled_time": "2025-11-01 10:01:00.000",
-    "end_time": "2025-11-01 10:02:03.000"
+    "submit_time": "2025-09-29 14:18:52.331",
+    "scheduled_time": "2025-09-29 14:18:59.290",
+    "end_time": "2025-09-29 14:23:39.407",
+    "orig_prompt": "一幅史诗级可爱的场景。一只小巧可爱的卡通小猫将军，身穿细节精致的金色盔甲，头戴一个稍大的头盔，勇敢地站在悬崖上。他骑着一匹虽小但英勇的战马，说：”青海长云暗雪山，孤城遥望玉门关。黄沙百战穿金甲，不破楼兰终不还。“。悬崖下方，一支由老鼠组成的、数量庞大、无穷无尽的军队正带着临时制作的武器向前冲锋。这是一个戏剧性的、大规模的战斗场景，灵感来自中国古代的战争史诗。远处的雪山上空，天空乌云密布。整体氛围是“可爱”与“霸气”的搞笑和史诗般的融合。",
+    "video_url": "https://dashscope-result-sh.oss-accelerate.aliyuncs.com/xxx.mp4?Expires=xxx"
   },
   "usage": {
+    "duration": 10,
+    "input_video_duration": 0,
+    "output_video_duration": 10,
     "video_count": 1,
-    "duration": 5
+    "ratio": "16:9",
+    "SR": 720
   }
 }
 ```
