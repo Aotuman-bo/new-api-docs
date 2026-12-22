@@ -1,0 +1,289 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "国内版万相视频创建",
+    "version": "1.0.0",
+    "description": "阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。\n\n视频创建接口 POST 地址：`/api/v1/services/aigc/video-generation/video-synthesis`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n- `X-DashScope-Async: enable`（异步任务必须开启）\n\n任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。"
+  },
+  "tags": [
+    {
+      "name": "视频（Videos）/万相格式"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/services/aigc/video-generation/video-synthesis": {
+      "post": {
+        "tags": [
+          "视频（Videos）/万相格式"
+        ],
+        "summary": "国内版万相视频创建",
+        "description": "阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。\n\n视频创建接口 POST 地址：`/api/v1/services/aigc/video-generation/video-synthesis`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n- `X-DashScope-Async: enable`（异步任务必须开启）\n\n任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。",
+        "operationId": "createWanVideoCn",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "description": "异步任务标识，固定为 `enable`。",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ],
+              "default": "enable"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型名称，例如 `wan2.5-t2v-preview`、`wan2.2-t2v-plus`、`wan2.6-t2v`。",
+                    "examples": [
+                      "wan2.5-t2v-preview"
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "prompt": {
+                        "type": "string",
+                        "description": "视频描述提示词。",
+                        "examples": [
+                          "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰"
+                        ]
+                      },
+                      "img_url": {
+                        "type": "string",
+                        "description": "首帧图像 URL（图生视频时使用）。",
+                        "examples": [
+                          "https://example.com/first-frame.jpg"
+                        ]
+                      },
+                      "negative_prompt": {
+                        "type": "string",
+                        "description": "反向提示词，描述不希望出现的内容。"
+                      },
+                      "audio_url": {
+                        "type": "string",
+                        "description": "音频 URL（部分模型支持）。"
+                      }
+                    },
+                    "description": "输入参数。",
+                    "required": [
+                      "prompt"
+                    ],
+                    "x-apifox-orders": [
+                      "prompt",
+                      "img_url",
+                      "negative_prompt",
+                      "audio_url"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "resolution": {
+                        "type": "string",
+                        "description": "视频分辨率。",
+                        "enum": [
+                          "480P",
+                          "720P",
+                          "1080P"
+                        ],
+                        "examples": [
+                          "1080P"
+                        ]
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "description": "视频时长（秒），通常为 5 或 10。",
+                        "examples": [
+                          5
+                        ]
+                      },
+                      "prompt_extend": {
+                        "type": "boolean",
+                        "description": "是否开启智能提示词改写，默认 `true`。",
+                        "examples": [
+                          true
+                        ]
+                      },
+                      "watermark": {
+                        "type": "boolean",
+                        "description": "是否添加水印，默认 `false`。",
+                        "examples": [
+                          false
+                        ]
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "description": "随机种子。",
+                        "examples": [
+                          12345
+                        ]
+                      }
+                    },
+                    "description": "生成参数。",
+                    "x-apifox-orders": [
+                      "resolution",
+                      "duration",
+                      "prompt_extend",
+                      "watermark",
+                      "seed"
+                    ]
+                  }
+                },
+                "description": "万相视频生成请求，字段与阿里云百炼官方请求体保持一致。",
+                "required": [
+                  "model",
+                  "input"
+                ],
+                "x-apifox-orders": [
+                  "model",
+                  "input",
+                  "parameters"
+                ]
+              },
+              "example": {
+                "model": "wan2.5-t2v-preview",
+                "input": {
+                  "prompt": "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰"
+                },
+                "parameters": {
+                  "resolution": "1080P",
+                  "duration": 5,
+                  "prompt_extend": true,
+                  "watermark": false
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功创建视频生成任务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求 ID，便于追踪问题。",
+                      "examples": [
+                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                      ]
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务 ID，用于查询任务状态。",
+                          "examples": [
+                            "86ecf553-d340-4e21-af6e-a13c5ad4286c"
+                          ]
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态，创建成功时为 `PENDING`。",
+                          "examples": [
+                            "PENDING"
+                          ]
+                        }
+                      },
+                      "description": "任务输出信息。",
+                      "x-apifox-orders": [
+                        "task_id",
+                        "task_status"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "request_id",
+                    "output"
+                  ]
+                },
+                "example": {
+                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "output": {
+                    "task_id": "86ecf553-d340-4e21-af6e-a13c5ad4286c",
+                    "task_status": "PENDING"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

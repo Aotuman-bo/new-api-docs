@@ -1,0 +1,336 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "国内版seedream图像生成",
+    "version": "1.0.0",
+    "description": "豆包官方 API 格式的图像生成接口，请求体和返回内容均与官方保持一致。\n\n图像生成接口 POST 地址：`/api/v3/images/generations`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`"
+  },
+  "tags": [
+    {
+      "name": "图像（Images）/豆包格式"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/api/v3/images/generations": {
+      "post": {
+        "tags": [
+          "图像（Images）/豆包格式"
+        ],
+        "summary": "国内版seedream图像生成",
+        "description": "豆包官方 API 格式的图像生成接口，请求体和返回内容均与官方保持一致。\n\n图像生成接口 POST 地址：`/api/v3/images/generations`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`",
+        "operationId": "createSeedreamImageCn",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型 ID，例如 `doubao-seedream-4-0-250828`。",
+                    "examples": [
+                      "doubao-seedream-4-0-250828"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "图像生成提示词。",
+                    "examples": [
+                      "星际穿越，黑洞吞噬星球，电影级质感"
+                    ]
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "参考图片 URL 或 Base64（图生图场景使用）。",
+                    "examples": [
+                      "https://example.com/image.jpg"
+                    ]
+                  },
+                  "size": {
+                    "type": "string",
+                    "description": "输出图片尺寸，例如 `2K`、`4K`、`2048x2048`。",
+                    "examples": [
+                      "2K"
+                    ]
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "description": "返回图片格式，默认 `url`。",
+                    "enum": [
+                      "url",
+                      "b64_json"
+                    ],
+                    "examples": [
+                      "url"
+                    ]
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "description": "输出图片文件格式。",
+                    "enum": [
+                      "png",
+                      "jpeg"
+                    ],
+                    "examples": [
+                      "png"
+                    ]
+                  },
+                  "watermark": {
+                    "type": "boolean",
+                    "description": "是否添加水印，默认 `false`。",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "description": "随机种子。",
+                    "examples": [
+                      12345
+                    ]
+                  },
+                  "guidance_scale": {
+                    "type": "number",
+                    "description": "提示词遵循程度。",
+                    "examples": [
+                      2.5
+                    ]
+                  },
+                  "sequential_image_generation": {
+                    "type": "string",
+                    "description": "是否启用组图生成。",
+                    "enum": [
+                      "disabled",
+                      "auto"
+                    ],
+                    "examples": [
+                      "disabled"
+                    ]
+                  },
+                  "sequential_image_generation_options": {
+                    "type": "object",
+                    "properties": {
+                      "max_images": {
+                        "type": "integer",
+                        "description": "组图最多生成的图片数量。",
+                        "examples": [
+                          4
+                        ]
+                      }
+                    },
+                    "description": "组图生成配置。",
+                    "x-apifox-orders": [
+                      "max_images"
+                    ]
+                  }
+                },
+                "description": "图像生成请求，字段与豆包官方请求体保持一致。",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "x-apifox-orders": [
+                  "model",
+                  "prompt",
+                  "image",
+                  "size",
+                  "response_format",
+                  "output_format",
+                  "watermark",
+                  "seed",
+                  "guidance_scale",
+                  "sequential_image_generation",
+                  "sequential_image_generation_options"
+                ]
+              },
+              "example": {
+                "model": "doubao-seedream-4-0-250828",
+                "prompt": "星际穿越，黑洞吞噬星球，电影级质感",
+                "size": "2K",
+                "response_format": "url",
+                "watermark": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功生成图像",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "description": "模型 ID。",
+                      "examples": [
+                        "doubao-seedream-4-0-250828"
+                      ]
+                    },
+                    "created": {
+                      "type": "integer",
+                      "description": "创建时间（Unix 时间戳，秒）。",
+                      "examples": [
+                        1759164000
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "description": "生成图片的 URL。",
+                            "examples": [
+                              "https://example.com/generated-image.png"
+                            ]
+                          },
+                          "b64_json": {
+                            "type": "string",
+                            "description": "Base64 编码的图片数据（`response_format` 为 `b64_json` 时返回）。"
+                          },
+                          "size": {
+                            "type": "string",
+                            "description": "图片尺寸。",
+                            "examples": [
+                              "2048x2048"
+                            ]
+                          }
+                        },
+                        "x-apifox-orders": [
+                          "url",
+                          "b64_json",
+                          "size"
+                        ]
+                      },
+                      "description": "生成的图片列表。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "generated_images": {
+                          "type": "integer",
+                          "description": "生成的图片数量。",
+                          "examples": [
+                            1
+                          ]
+                        },
+                        "output_tokens": {
+                          "type": "integer",
+                          "description": "消耗的输出 tokens。",
+                          "examples": [
+                            16384
+                          ]
+                        },
+                        "total_tokens": {
+                          "type": "integer",
+                          "description": "消耗的总 tokens。",
+                          "examples": [
+                            16384
+                          ]
+                        }
+                      },
+                      "description": "用量信息。",
+                      "x-apifox-orders": [
+                        "generated_images",
+                        "output_tokens",
+                        "total_tokens"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "model",
+                    "created",
+                    "data",
+                    "usage"
+                  ]
+                },
+                "example": {
+                  "model": "doubao-seedream-4-0-250828",
+                  "created": 1759164000,
+                  "data": [
+                    {
+                      "url": "https://example.com/generated-image.png",
+                      "size": "2048x2048"
+                    }
+                  ],
+                  "usage": {
+                    "generated_images": 1,
+                    "output_tokens": 16384,
+                    "total_tokens": 16384
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

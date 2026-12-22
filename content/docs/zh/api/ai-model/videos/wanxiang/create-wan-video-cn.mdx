@@ -1,0 +1,61 @@
+---
+title: 国内版万相视频创建
+full: true
+_openapi:
+  method: POST
+  toc: []
+  structuredData:
+    headings: []
+    contents:
+      - content: |
+          阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。
+
+          视频创建接口 POST 地址：`/api/v1/services/aigc/video-generation/video-synthesis`
+
+          请求头：
+          - `Authorization: Bearer sk-xxxxxx`
+          - `X-DashScope-Async: enable`（异步任务必须开启）
+
+          任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。
+---
+
+阿里云百炼万相视频生成接口（异步），请求体与官方保持一致。
+
+视频创建接口 POST 地址：`/api/v1/services/aigc/video-generation/video-synthesis`
+
+请求头：
+- `Authorization: Bearer sk-xxxxxx`
+- `X-DashScope-Async: enable`（异步任务必须开启）
+
+任务创建成功后返回 `task_id`，请通过视频查询接口获取生成结果。
+
+### 请求示例
+
+```json
+{
+  "model": "wan2.5-t2v-preview",
+  "input": {
+    "prompt": "一幅壮丽的雪山日出场景，镜头从山脚缓缓推进，金色阳光洒满雪峰"
+  },
+  "parameters": {
+    "resolution": "1080P",
+    "duration": 5,
+    "prompt_extend": true,
+    "watermark": false
+  }
+}
+```
+
+### 响应示例
+
+```json
+{
+  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "output": {
+    "task_id": "86ecf553-d340-4e21-af6e-a13c5ad4286c",
+    "task_status": "PENDING"
+  }
+}
+```
+
+<APIPage document={"openapi/generated/ai-model/视频（Videos）/万相格式/post-wan-video-create.json"} operations={[{"path":"/api/v1/services/aigc/video-generation/video-synthesis","method":"post"}]} />

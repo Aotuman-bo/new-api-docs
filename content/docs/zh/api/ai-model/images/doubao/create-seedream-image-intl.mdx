@@ -1,0 +1,56 @@
+---
+title: 国外版seedream图像生成
+full: true
+_openapi:
+  method: POST
+  toc: []
+  structuredData:
+    headings: []
+    contents:
+      - content: |
+          豆包官方 API 格式的图像生成接口，请求体和返回内容均与官方保持一致。
+
+          图像生成接口 POST 地址：`/intl/api/v3/images/generations`
+
+          请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+---
+
+豆包官方 API 格式的图像生成接口，请求体和返回内容均与官方保持一致。
+
+图像生成接口 POST 地址：`/intl/api/v3/images/generations`
+
+请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+
+### 请求示例
+
+```json
+{
+  "model": "doubao-seedream-4-0-250828",
+  "prompt": "星际穿越，黑洞吞噬星球，电影级质感",
+  "size": "2K",
+  "response_format": "url",
+  "watermark": false
+}
+```
+
+### 响应示例
+
+```json
+{
+  "model": "doubao-seedream-4-0-250828",
+  "created": 1759164000,
+  "data": [
+    {
+      "url": "https://example.com/generated-image.png",
+      "size": "2048x2048"
+    }
+  ],
+  "usage": {
+    "generated_images": 1,
+    "output_tokens": 16384,
+    "total_tokens": 16384
+  }
+}
+```
+
+<APIPage document={"openapi/generated/ai-model/图像（Images）/豆包格式/post-intl-seedream-image-generate.json"} operations={[{"path":"/intl/api/v3/images/generations","method":"post"}]} />

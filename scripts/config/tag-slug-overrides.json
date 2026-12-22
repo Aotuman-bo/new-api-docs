@@ -9,6 +9,10 @@
   "Sora格式": "sora",
   "可灵格式": "kling",
   "即梦格式": "jimeng",
+  "豆包格式": "doubao",
+  "万相格式": "wanxiang",
+  "国外版万相": "wan-intl",
+  "国内版万相": "wan-cn",
 
   "系统": "system",
   "系统设置": "system-settings",

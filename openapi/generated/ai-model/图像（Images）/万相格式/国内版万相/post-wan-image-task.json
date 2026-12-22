@@ -1,0 +1,245 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "图像生成异步",
+    "version": "1.0.0",
+    "description": "阿里云百炼万相图像生成异步接口，参考阿里云百炼万相接口。\n\n图像生成异步接口 POST 地址：`/image/generation/tasks`\n\n该接口仅支持 `wan2.6-image`、`wan2.6-t2i`、`wan2.5-i2i-preview`、`wan2.5-t2i-preview` 模型，`wan2.7-image` 请使用同步接口。\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n- `X-DashScope-Async: enable`（异步任务必须开启）\n\n任务创建成功后返回 `task_id`，请通过图像异步任务查询接口获取生成结果。"
+  },
+  "tags": [
+    {
+      "name": "图像（Images）/万相格式/国内版万相"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/image/generation/tasks": {
+      "post": {
+        "tags": [
+          "图像（Images）/万相格式/国内版万相"
+        ],
+        "summary": "图像生成异步",
+        "description": "阿里云百炼万相图像生成异步接口，参考阿里云百炼万相接口。\n\n图像生成异步接口 POST 地址：`/image/generation/tasks`\n\n该接口仅支持 `wan2.6-image`、`wan2.6-t2i`、`wan2.5-i2i-preview`、`wan2.5-t2i-preview` 模型，`wan2.7-image` 请使用同步接口。\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n- `X-DashScope-Async: enable`（异步任务必须开启）\n\n任务创建成功后返回 `task_id`，请通过图像异步任务查询接口获取生成结果。",
+        "operationId": "createWanImageTaskCn",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "description": "异步任务标识，固定为 `enable`。",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ],
+              "default": "enable"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型名称，仅支持 `wan2.6-image`、`wan2.6-t2i`、`wan2.5-i2i-preview`、`wan2.5-t2i-preview`；`wan2.7-image` 请使用同步接口。",
+                    "examples": [
+                      "wan2.6-t2i"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "图像生成提示词。",
+                    "examples": [
+                      "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+                    ]
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "参考图片 URL 或 Base64（图生图场景使用）。",
+                    "examples": [
+                      "https://example.com/image.jpg"
+                    ]
+                  },
+                  "size": {
+                    "type": "string",
+                    "description": "输出图片尺寸，例如 `1024*1024`、`1280*1280`。",
+                    "examples": [
+                      "1280*1280"
+                    ]
+                  },
+                  "n": {
+                    "type": "integer",
+                    "description": "生成图片数量，默认 `1`。",
+                    "examples": [
+                      1
+                    ]
+                  },
+                  "negative_prompt": {
+                    "type": "string",
+                    "description": "反向提示词，描述不希望出现的内容。"
+                  },
+                  "watermark": {
+                    "type": "boolean",
+                    "description": "是否添加水印，默认 `false`。",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "description": "随机种子。",
+                    "examples": [
+                      12345
+                    ]
+                  }
+                },
+                "description": "万相图像生成异步任务请求，参考阿里云百炼万相接口。",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "x-apifox-orders": [
+                  "model",
+                  "prompt",
+                  "image",
+                  "size",
+                  "n",
+                  "negative_prompt",
+                  "watermark",
+                  "seed"
+                ]
+              },
+              "example": {
+                "model": "wan2.6-t2i",
+                "prompt": "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光",
+                "size": "1280*1280",
+                "n": 1,
+                "watermark": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功创建图像生成任务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求 ID，便于追踪问题。",
+                      "examples": [
+                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                      ]
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务 ID，用于查询任务状态。",
+                          "examples": [
+                            "86ecf553-d340-4e21-af6e-a13c5ad4286c"
+                          ]
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态，创建成功时为 `PENDING`。",
+                          "examples": [
+                            "PENDING"
+                          ]
+                        }
+                      },
+                      "description": "任务输出信息。",
+                      "x-apifox-orders": [
+                        "task_id",
+                        "task_status"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "request_id",
+                    "output"
+                  ]
+                },
+                "example": {
+                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "output": {
+                    "task_id": "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "task_status": "PENDING"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

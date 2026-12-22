@@ -1,0 +1,389 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "同步生成",
+    "version": "1.0.0",
+    "description": "阿里云百炼万相同步图像生成接口，参考阿里云百炼万相接口，请求体与返回内容均与官方保持一致。\n\n同步生成接口 POST 地址：`/api/v1/services/aigc/multimodal-generation/generation`\n\n仅支持 `wan2.7-image` 模型。\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`"
+  },
+  "tags": [
+    {
+      "name": "图像（Images）/万相格式/国内版万相"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/services/aigc/multimodal-generation/generation": {
+      "post": {
+        "tags": [
+          "图像（Images）/万相格式/国内版万相"
+        ],
+        "summary": "同步生成",
+        "description": "阿里云百炼万相同步图像生成接口，参考阿里云百炼万相接口，请求体与返回内容均与官方保持一致。\n\n同步生成接口 POST 地址：`/api/v1/services/aigc/multimodal-generation/generation`\n\n仅支持 `wan2.7-image` 模型。\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`",
+        "operationId": "createWanImageSyncCn",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型名称，仅支持 `wan2.7-image`。",
+                    "enum": [
+                      "wan2.7-image"
+                    ],
+                    "examples": [
+                      "wan2.7-image"
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "messages": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string",
+                              "description": "消息角色。",
+                              "enum": [
+                                "user",
+                                "assistant"
+                              ],
+                              "examples": [
+                                "user"
+                              ]
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string",
+                                    "description": "文本提示词。",
+                                    "examples": [
+                                      "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+                                    ]
+                                  },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "参考图片 URL 或 Base64（图生图场景使用）。",
+                                    "examples": [
+                                      "https://example.com/image.jpg"
+                                    ]
+                                  }
+                                },
+                                "x-apifox-orders": [
+                                  "text",
+                                  "image"
+                                ]
+                              },
+                              "description": "消息内容列表。"
+                            }
+                          },
+                          "x-apifox-orders": [
+                            "role",
+                            "content"
+                          ]
+                        },
+                        "description": "对话消息列表，包含提示词与参考图片。"
+                      }
+                    },
+                    "description": "输入参数。",
+                    "required": [
+                      "messages"
+                    ],
+                    "x-apifox-orders": [
+                      "messages"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "size": {
+                        "type": "string",
+                        "description": "输出图片尺寸，例如 `1280*1280`。",
+                        "examples": [
+                          "1280*1280"
+                        ]
+                      },
+                      "n": {
+                        "type": "integer",
+                        "description": "生成图片数量，默认 `1`。",
+                        "examples": [
+                          1
+                        ]
+                      },
+                      "watermark": {
+                        "type": "boolean",
+                        "description": "是否添加水印，默认 `false`。",
+                        "examples": [
+                          false
+                        ]
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "description": "随机种子。",
+                        "examples": [
+                          12345
+                        ]
+                      }
+                    },
+                    "description": "生成参数。",
+                    "x-apifox-orders": [
+                      "size",
+                      "n",
+                      "watermark",
+                      "seed"
+                    ]
+                  }
+                },
+                "description": "阿里云百炼万相同步图像生成请求，字段与官方请求体保持一致。",
+                "required": [
+                  "model",
+                  "input"
+                ],
+                "x-apifox-orders": [
+                  "model",
+                  "input",
+                  "parameters"
+                ]
+              },
+              "example": {
+                "model": "wan2.7-image",
+                "input": {
+                  "messages": [
+                    {
+                      "role": "user",
+                      "content": [
+                        {
+                          "text": "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "parameters": {
+                  "size": "1280*1280",
+                  "n": 1,
+                  "watermark": false
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功生成图像",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求 ID，便于追踪问题。",
+                      "examples": [
+                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                      ]
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "choices": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "finish_reason": {
+                                "type": "string",
+                                "description": "结束原因。",
+                                "examples": [
+                                  "stop"
+                                ]
+                              },
+                              "message": {
+                                "type": "object",
+                                "properties": {
+                                  "role": {
+                                    "type": "string",
+                                    "description": "消息角色。",
+                                    "examples": [
+                                      "assistant"
+                                    ]
+                                  },
+                                  "content": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "image": {
+                                          "type": "string",
+                                          "description": "生成图片的 URL。",
+                                          "examples": [
+                                            "https://example.com/generated-image.png"
+                                          ]
+                                        }
+                                      },
+                                      "x-apifox-orders": [
+                                        "image"
+                                      ]
+                                    },
+                                    "description": "消息内容列表。"
+                                  }
+                                },
+                                "description": "模型返回的消息。",
+                                "x-apifox-orders": [
+                                  "role",
+                                  "content"
+                                ]
+                              }
+                            },
+                            "x-apifox-orders": [
+                              "finish_reason",
+                              "message"
+                            ]
+                          },
+                          "description": "生成结果列表。"
+                        }
+                      },
+                      "description": "生成结果。",
+                      "x-apifox-orders": [
+                        "choices"
+                      ]
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "image_count": {
+                          "type": "integer",
+                          "description": "生成的图片数量。",
+                          "examples": [
+                            1
+                          ]
+                        },
+                        "width": {
+                          "type": "integer",
+                          "description": "图片宽度（像素）。",
+                          "examples": [
+                            1280
+                          ]
+                        },
+                        "height": {
+                          "type": "integer",
+                          "description": "图片高度（像素）。",
+                          "examples": [
+                            1280
+                          ]
+                        }
+                      },
+                      "description": "用量信息。",
+                      "x-apifox-orders": [
+                        "image_count",
+                        "width",
+                        "height"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "request_id",
+                    "output",
+                    "usage"
+                  ]
+                },
+                "example": {
+                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "output": {
+                    "choices": [
+                      {
+                        "finish_reason": "stop",
+                        "message": {
+                          "role": "assistant",
+                          "content": [
+                            {
+                              "image": "https://example.com/generated-image.png"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "usage": {
+                    "image_count": 1,
+                    "width": 1280,
+                    "height": 1280
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

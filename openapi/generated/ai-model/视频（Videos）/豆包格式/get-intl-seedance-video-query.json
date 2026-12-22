@@ -1,0 +1,268 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "国外版seedance视频查询",
+    "version": "1.0.0",
+    "description": "豆包官方 API 格式的视频查询接口，返回内容和官方保持一致。\n\n视频查询接口 GET 地址：`/intl/api/v3/contents/generations/tasks/{task_id}`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`"
+  },
+  "tags": [
+    {
+      "name": "视频（Videos）/豆包格式"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/intl/api/v3/contents/generations/tasks/{task_id}": {
+      "get": {
+        "tags": [
+          "视频（Videos）/豆包格式"
+        ],
+        "summary": "国外版seedance视频查询",
+        "description": "豆包官方 API 格式的视频查询接口，返回内容和官方保持一致。\n\n视频查询接口 GET 地址：`/intl/api/v3/contents/generations/tasks/{task_id}`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`",
+        "operationId": "getSeedanceVideoIntl",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "description": "视频生成任务 ID。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功查询视频生成任务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "任务 ID。",
+                      "examples": [
+                        "cgt-20250518-123456"
+                      ]
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "模型 ID。",
+                      "examples": [
+                        "doubao-seedance-1-0-pro-250528"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "任务状态。",
+                      "enum": [
+                        "queued",
+                        "running",
+                        "succeeded",
+                        "failed",
+                        "cancelled"
+                      ],
+                      "examples": [
+                        "succeeded"
+                      ]
+                    },
+                    "content": {
+                      "type": "object",
+                      "properties": {
+                        "video_url": {
+                          "type": "string",
+                          "description": "生成视频的 URL。",
+                          "examples": [
+                            "https://example.com/generated-video.mp4"
+                          ]
+                        },
+                        "last_frame_url": {
+                          "type": "string",
+                          "description": "视频最后一帧图片的 URL（开启 `return_last_frame` 时返回）。"
+                        }
+                      },
+                      "description": "生成结果内容。",
+                      "x-apifox-orders": [
+                        "video_url",
+                        "last_frame_url"
+                      ]
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "completion_tokens": {
+                          "type": "integer",
+                          "description": "消耗的 completion tokens。",
+                          "examples": [
+                            103680
+                          ]
+                        },
+                        "total_tokens": {
+                          "type": "integer",
+                          "description": "消耗的总 tokens。",
+                          "examples": [
+                            103680
+                          ]
+                        }
+                      },
+                      "description": "Token 用量信息。",
+                      "x-apifox-orders": [
+                        "completion_tokens",
+                        "total_tokens"
+                      ]
+                    },
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "错误码。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息。"
+                        }
+                      },
+                      "description": "任务失败时返回的错误信息。",
+                      "x-apifox-orders": [
+                        "code",
+                        "message"
+                      ]
+                    },
+                    "resolution": {
+                      "type": "string",
+                      "description": "视频分辨率。",
+                      "examples": [
+                        "720p"
+                      ]
+                    },
+                    "ratio": {
+                      "type": "string",
+                      "description": "视频宽高比。",
+                      "examples": [
+                        "16:9"
+                      ]
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "description": "视频时长（秒）。",
+                      "examples": [
+                        5
+                      ]
+                    },
+                    "created_at": {
+                      "type": "integer",
+                      "description": "任务创建时间（Unix 时间戳，秒）。",
+                      "examples": [
+                        1747567890
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "integer",
+                      "description": "任务更新时间（Unix 时间戳，秒）。",
+                      "examples": [
+                        1747567965
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "id",
+                    "model",
+                    "status",
+                    "content",
+                    "usage",
+                    "error",
+                    "resolution",
+                    "ratio",
+                    "duration",
+                    "created_at",
+                    "updated_at"
+                  ]
+                },
+                "example": {
+                  "id": "cgt-20250518-123456",
+                  "model": "doubao-seedance-1-0-pro-250528",
+                  "status": "succeeded",
+                  "content": {
+                    "video_url": "https://example.com/generated-video.mp4"
+                  },
+                  "usage": {
+                    "completion_tokens": 103680,
+                    "total_tokens": 103680
+                  },
+                  "resolution": "720p",
+                  "ratio": "16:9",
+                  "duration": 5,
+                  "created_at": 1747567890,
+                  "updated_at": 1747567965
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

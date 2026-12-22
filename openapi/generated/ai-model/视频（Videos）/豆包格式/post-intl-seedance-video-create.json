@@ -1,0 +1,272 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "国外版seedance视频创建",
+    "version": "1.0.0",
+    "description": "豆包官方 API 格式的视频生成接口，请求体和官方保持一致。\n\n视频创建接口 POST 地址：`/intl/api/v3/contents/generations/tasks`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`\n\n返回内容和官方一致。"
+  },
+  "tags": [
+    {
+      "name": "视频（Videos）/豆包格式"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/intl/api/v3/contents/generations/tasks": {
+      "post": {
+        "tags": [
+          "视频（Videos）/豆包格式"
+        ],
+        "summary": "国外版seedance视频创建",
+        "description": "豆包官方 API 格式的视频生成接口，请求体和官方保持一致。\n\n视频创建接口 POST 地址：`/intl/api/v3/contents/generations/tasks`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`\n\n返回内容和官方一致。",
+        "operationId": "createSeedanceVideoIntl",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型 ID，例如 `doubao-seedance-1-0-pro-250528`。",
+                    "examples": [
+                      "doubao-seedance-1-0-pro-250528"
+                    ]
+                  },
+                  "content": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "description": "内容类型。",
+                          "enum": [
+                            "text",
+                            "image_url"
+                          ],
+                          "examples": [
+                            "text"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "文本提示词，当 `type` 为 `text` 时使用。",
+                          "examples": [
+                            "一只猫在草地上奔跑，镜头跟随，阳光明媚"
+                          ]
+                        },
+                        "image_url": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string",
+                              "description": "图片 URL 或 Base64 编码（Base64 需使用 `data:image/<格式>;base64,<数据>` 格式）。",
+                              "examples": [
+                                "https://example.com/image.jpg"
+                              ]
+                            }
+                          },
+                          "description": "参考图片，当 `type` 为 `image_url` 时使用。",
+                          "x-apifox-orders": [
+                            "url"
+                          ]
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "内容角色，可选 `first_frame`、`last_frame`（图生视频场景）。",
+                          "examples": [
+                            "first_frame"
+                          ]
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "type",
+                        "text",
+                        "image_url",
+                        "role"
+                      ]
+                    },
+                    "description": "生成内容列表，支持文本提示词和参考图片。"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "description": "视频宽高比，如 `16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`adaptive`。",
+                    "examples": [
+                      "16:9"
+                    ]
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "description": "视频时长（秒）。",
+                    "examples": [
+                      5
+                    ]
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "description": "视频分辨率。",
+                    "enum": [
+                      "480p",
+                      "720p",
+                      "1080p"
+                    ],
+                    "examples": [
+                      "720p"
+                    ]
+                  },
+                  "watermark": {
+                    "type": "boolean",
+                    "description": "是否添加水印，默认 `false`。",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "description": "随机种子，用于控制生成结果的随机性。",
+                    "examples": [
+                      12345
+                    ]
+                  },
+                  "camera_fixed": {
+                    "type": "boolean",
+                    "description": "是否固定摄像机，默认 `false`。",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "return_last_frame": {
+                    "type": "boolean",
+                    "description": "是否返回视频最后一帧图像。",
+                    "examples": [
+                      false
+                    ]
+                  }
+                },
+                "description": "视频生成请求，字段与豆包官方请求体保持一致。",
+                "required": [
+                  "model",
+                  "content"
+                ],
+                "x-apifox-orders": [
+                  "model",
+                  "content",
+                  "ratio",
+                  "duration",
+                  "resolution",
+                  "watermark",
+                  "seed",
+                  "camera_fixed",
+                  "return_last_frame"
+                ]
+              },
+              "example": {
+                "model": "doubao-seedance-1-0-pro-250528",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "一只猫在草地上奔跑，镜头跟随，阳光明媚"
+                  }
+                ],
+                "ratio": "16:9",
+                "duration": 5,
+                "watermark": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功创建视频生成任务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "视频生成任务 ID，用于查询任务状态。",
+                      "examples": [
+                        "cgt-20250518-123456"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "id"
+                  ]
+                },
+                "example": {
+                  "id": "cgt-20250518-123456"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

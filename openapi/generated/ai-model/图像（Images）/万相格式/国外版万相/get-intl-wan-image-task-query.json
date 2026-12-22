@@ -1,0 +1,227 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "图像异步任务查询",
+    "version": "1.0.0",
+    "description": "国外版万相图像异步任务查询接口，返回内容与官方保持一致。\n\n图像异步任务查询接口 GET 地址：`/intl/api/v1/tasks/{task_id}`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`"
+  },
+  "tags": [
+    {
+      "name": "图像（Images）/万相格式/国外版万相"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "使用 Bearer Token 认证。\n格式: `Authorization: Bearer sk-xxxxxx`\n"
+      }
+    }
+  },
+  "paths": {
+    "/intl/api/v1/tasks/{task_id}": {
+      "get": {
+        "tags": [
+          "图像（Images）/万相格式/国外版万相"
+        ],
+        "summary": "图像异步任务查询",
+        "description": "国外版万相图像异步任务查询接口，返回内容与官方保持一致。\n\n图像异步任务查询接口 GET 地址：`/intl/api/v1/tasks/{task_id}`\n\n请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`",
+        "operationId": "getWanImageTaskIntl",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "description": "图像生成任务 ID。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功查询图像生成任务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求 ID，便于追踪问题。",
+                      "examples": [
+                        "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                      ]
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务 ID。",
+                          "examples": [
+                            "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                          ]
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：`PENDING`、`RUNNING`、`SUCCEEDED`、`FAILED`、`CANCELED`、`UNKNOWN`。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ],
+                          "examples": [
+                            "SUCCEEDED"
+                          ]
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "description": "生成图片的 URL。",
+                                "examples": [
+                                  "https://example.com/generated-image.png"
+                                ]
+                              },
+                              "orig_prompt": {
+                                "type": "string",
+                                "description": "原始提示词。"
+                              },
+                              "actual_prompt": {
+                                "type": "string",
+                                "description": "实际生效的提示词。"
+                              }
+                            },
+                            "x-apifox-orders": [
+                              "url",
+                              "orig_prompt",
+                              "actual_prompt"
+                            ]
+                          },
+                          "description": "生成的图片结果列表。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "任务失败时的错误码。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "任务失败时的错误信息。"
+                        }
+                      },
+                      "description": "任务输出信息。",
+                      "x-apifox-orders": [
+                        "task_id",
+                        "task_status",
+                        "results",
+                        "code",
+                        "message"
+                      ]
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "image_count": {
+                          "type": "integer",
+                          "description": "生成的图片数量。",
+                          "examples": [
+                            1
+                          ]
+                        }
+                      },
+                      "description": "用量信息。",
+                      "x-apifox-orders": [
+                        "image_count"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "request_id",
+                    "output",
+                    "usage"
+                  ]
+                },
+                "example": {
+                  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "output": {
+                    "task_id": "a05d1c9e-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "task_status": "SUCCEEDED",
+                    "results": [
+                      {
+                        "url": "https://example.com/generated-image.png"
+                      }
+                    ]
+                  },
+                  "usage": {
+                    "image_count": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "错误类型"
+                        },
+                        "param": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "相关参数"
+                        },
+                        "code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "错误代码"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "message",
+                        "type",
+                        "param",
+                        "code"
+                      ]
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

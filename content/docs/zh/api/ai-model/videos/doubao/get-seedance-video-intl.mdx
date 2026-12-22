@@ -1,0 +1,46 @@
+---
+title: 国外版seedance视频查询
+full: true
+_openapi:
+  method: GET
+  toc: []
+  structuredData:
+    headings: []
+    contents:
+      - content: |
+          豆包官方 API 格式的视频查询接口，返回内容和官方保持一致。
+
+          视频查询接口 GET 地址：`/intl/api/v3/contents/generations/tasks/{task_id}`
+
+          请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+---
+
+豆包官方 API 格式的视频查询接口，返回内容和官方保持一致。
+
+视频查询接口 GET 地址：`/intl/api/v3/contents/generations/tasks/{task_id}`
+
+请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+
+### 响应示例
+
+```json
+{
+  "id": "cgt-20250518-123456",
+  "model": "doubao-seedance-1-0-pro-250528",
+  "status": "succeeded",
+  "content": {
+    "video_url": "https://example.com/generated-video.mp4"
+  },
+  "usage": {
+    "completion_tokens": 103680,
+    "total_tokens": 103680
+  },
+  "resolution": "720p",
+  "ratio": "16:9",
+  "duration": 5,
+  "created_at": 1747567890,
+  "updated_at": 1747567965
+}
+```
+
+<APIPage document={"openapi/generated/ai-model/视频（Videos）/豆包格式/get-intl-seedance-video-query.json"} operations={[{"path":"/intl/api/v3/contents/generations/tasks/{task_id}","method":"get"}]} />

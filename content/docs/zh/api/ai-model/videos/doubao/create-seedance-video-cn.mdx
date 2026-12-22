@@ -1,0 +1,53 @@
+---
+title: 国内版seedance视频创建
+full: true
+_openapi:
+  method: POST
+  toc: []
+  structuredData:
+    headings: []
+    contents:
+      - content: |
+          豆包官方 API 格式的视频生成接口，请求体和官方保持一致。
+
+          视频创建接口 POST 地址：`/api/v3/contents/generations/tasks`
+
+          请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+
+          返回内容和官方一致。
+---
+
+豆包官方 API 格式的视频生成接口，请求体和官方保持一致。
+
+视频创建接口 POST 地址：`/api/v3/contents/generations/tasks`
+
+请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+
+返回内容和官方一致。
+
+### 请求示例
+
+```json
+{
+  "model": "doubao-seedance-1-0-pro-250528",
+  "content": [
+    {
+      "type": "text",
+      "text": "一只猫在草地上奔跑，镜头跟随，阳光明媚"
+    }
+  ],
+  "ratio": "16:9",
+  "duration": 5,
+  "watermark": false
+}
+```
+
+### 响应示例
+
+```json
+{
+  "id": "cgt-20250518-123456"
+}
+```
+
+<APIPage document={"openapi/generated/ai-model/视频（Videos）/豆包格式/post-seedance-video-create.json"} operations={[{"path":"/api/v3/contents/generations/tasks","method":"post"}]} />

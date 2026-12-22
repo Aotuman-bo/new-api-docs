@@ -27,21 +27,40 @@ export default async function Layout({
   const ALLOWED_SECTIONS = ['api', 'apps'];
   const docsUrl = getLocalePath(lang, 'docs');
   const fullTree = source.pageTree[lang];
+  const allowedUrls = new Set(
+    ALLOWED_SECTIONS.map((section) => `${docsUrl}/${section}`)
+  );
+  const collectUrls = (node: (typeof fullTree.children)[number]): string[] => {
+    if (node.type === 'page') return [node.url];
+    if (node.type === 'separator') return [];
+    return [
+      ...(node.index ? [node.index.url] : []),
+      ...node.children.flatMap((child) => collectUrls(child)),
+    ];
+  };
   const tree = {
     ...fullTree,
     children: fullTree.children.filter((node) => {
       if (node.type !== 'folder') return false;
-      const urls = [
-        ...(node.index ? [node.index.url] : []),
-        ...node.children
-          .filter((child) => child.type === 'page')
-          .map((child) => child.url),
-      ];
-      return ALLOWED_SECTIONS.some((section) =>
-        urls.includes(`${docsUrl}/${section}`)
-      );
+      return collectUrls(node).some((url) => allowedUrls.has(url));
     }),
   };
+  const tabs = tree.children
+    .filter((node) => node.type === 'folder')
+    .map((node) => {
+      const urls = new Set(collectUrls(node));
+      return {
+        title: node.name,
+        url: [...urls][0] ?? '',
+        urls,
+        description: node.description,
+        icon: node.icon ? (
+          <div className="max-md:bg-fd-primary/10 max-md:border-fd-primary/20 size-full rounded-lg max-md:border max-md:p-1.5 [&_svg]:size-full">
+            {node.icon}
+          </div>
+        ) : undefined,
+      };
+    });
 
   return (
     <DocsLayout
@@ -51,23 +70,10 @@ export default async function Layout({
       links={[]}
       sidebar={{
         defaultOpenLevel: 0,
-        tabs: {
-          transform(option, node) {
-            if (!node.icon) return option;
-
-            return {
-              ...option,
-              icon: (
-                <div className="max-md:bg-fd-primary/10 max-md:border-fd-primary/20 size-full rounded-lg max-md:border max-md:p-1.5 [&_svg]:size-full">
-                  {node.icon}
-                </div>
-              ),
-            };
-          },
-        },
+        tabs,
       }}
     >
-      <ComplianceNotice lang={lang} />
+
       {children}
       <Footer lang={lang} />
       {/* AI feature temporarily disabled */}

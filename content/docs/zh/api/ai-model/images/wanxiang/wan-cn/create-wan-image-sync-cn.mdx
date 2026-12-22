@@ -1,0 +1,81 @@
+---
+title: 同步生成
+full: true
+_openapi:
+  method: POST
+  toc: []
+  structuredData:
+    headings: []
+    contents:
+      - content: |
+          阿里云百炼万相同步图像生成接口，参考阿里云百炼万相接口，请求体与返回内容均与官方保持一致。
+
+          同步生成接口 POST 地址：`/api/v1/services/aigc/multimodal-generation/generation`
+
+          仅支持 `wan2.7-image` 模型。
+
+          请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+---
+
+阿里云百炼万相同步图像生成接口，参考阿里云百炼万相接口，请求体与返回内容均与官方保持一致。
+
+同步生成接口 POST 地址：`/api/v1/services/aigc/multimodal-generation/generation`
+
+仅支持 `wan2.7-image` 模型。
+
+请求头 `Authorization` 使用 Bearer Token 认证。格式: `Authorization: Bearer sk-xxxxxx`
+
+### 请求示例
+
+```json
+{
+  "model": "wan2.7-image",
+  "input": {
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "一只戴着宇航员头盔的柴犬，赛博朋克风格，霓虹灯光"
+          }
+        ]
+      }
+    ]
+  },
+  "parameters": {
+    "size": "1280*1280",
+    "n": 1,
+    "watermark": false
+  }
+}
+```
+
+### 响应示例
+
+```json
+{
+  "request_id": "9d2a1b3c-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "output": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "image": "https://example.com/generated-image.png"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "image_count": 1,
+    "width": 1280,
+    "height": 1280
+  }
+}
+```
+
+<APIPage document={"openapi/generated/ai-model/图像（Images）/万相格式/国内版万相/post-wan-image-sync.json"} operations={[{"path":"/api/v1/services/aigc/multimodal-generation/generation","method":"post"}]} />
