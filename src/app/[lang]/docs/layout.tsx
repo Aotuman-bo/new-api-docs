@@ -1,6 +1,6 @@
 import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { baseOptions, linkItems } from '@/lib/layout.shared';
+import { baseOptions } from '@/lib/layout.shared';
 import { Footer } from '@/components/footer';
 import { ComplianceNotice } from '@/components/compliance-notice';
 // AI feature temporarily disabled
@@ -30,7 +30,7 @@ export default async function Layout({
       {...base}
       tabMode="top"
       tree={source.pageTree[lang]}
-      links={linkItems.filter((item) => item.type === 'icon')}
+      links={[]}
       sidebar={{
         defaultOpenLevel: 0,
         tabs: {
