@@ -121,7 +121,7 @@ export default async function Layout({
             children: (
               <NavbarMenu>
                 <NavbarMenuTrigger>
-                  <Link href={docsUrl}>{texts.title.text}</Link>
+                  <Link href={`${docsUrl}/api`}>{texts.title.text}</Link>
                 </NavbarMenuTrigger>
                 <NavbarMenuContent className="grid-cols-1 text-[15px] md:grid-cols-2 lg:grid-cols-2">
                   {navItems.map((item) => (

@@ -1,17 +1,8 @@
 import Link from 'next/link';
 import { Hero } from './page.client';
-import { BookOpen, Github } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { createPageMetadata, siteMetadata, baseUrl } from '@/lib/metadata';
 import { getLocalePath, i18n } from '@/lib/i18n';
-
-const AtomGitIcon = () => (
-  <svg role="img" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-    <path
-      fillRule="evenodd"
-      d="M15.5,5c.1,0,.3-.2.5-.3,0,.1,0,.2,0,.3,0,.1,0,.3,0,.4,0,1,.6,1.8,1.4,2,1.1.3,2.1-.2,2.7-1.1.7-1.1.4-2.4-.8-3.3C16.2.8,12.8.2,9.1,1.2,1.1,3.6-1.6,13.4,4,19.4c2.4,2.6,5.5,3.7,9,3.6,4.5-.1,7.7-2.3,9.7-6.2,1.5-2.7-.1-5.7-3.2-6.4-1.7-.3-3.5-.5-5.3-.3-.6,0-1.2.2-1.7.5-.6.3-.7.9-.7,1.5,0,.6.5.9,1,1,1,.2,2.1.3,3.1.3.3,0,.6,0,.9,0,.4,0,.9,0,1.3,0,1.2.2,1.6,1.2,1,2.3-.2.3-.3.5-.5.7-.8.9-1.9,1.5-3.1,1.8-2.2.5-4.3.6-6.5-.1-2.5-.8-3.9-2.6-4-5,0-1.5.4-3,1.1-4.3.3-.6.5-1.2.5-1.9,0-.3,0-.6,0-.9,0-.2,0-.3,0-.5.2,0,.5.1.7.2.9.4,1.9.5,2.9.3.6-.1,1.2-.2,1.8-.1,1,0,1.9-.2,2.7-.7.2-.1.4-.2.6-.4Z"
-    />
-  </svg>
-);
 
 const contentMap = {
   en: {
@@ -129,30 +120,12 @@ export default async function Page({
           </h1>
           <div className="flex w-fit flex-row flex-wrap items-center justify-center gap-4">
             <Link
-              href={getLocalePath(lang, 'docs')}
+              href={getLocalePath(lang, 'docs/api')}
               className="bg-brand text-brand-foreground hover:bg-brand-200 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-medium tracking-tight transition-colors max-sm:text-sm"
             >
               <BookOpen className="size-4" />
               {content.getStarted}
             </Link>
-            <a
-              href="https://github.com/QuantumNous/new-api"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 font-medium tracking-tight transition-colors max-sm:text-sm"
-            >
-              <Github className="size-4" />
-              GitHub
-            </a>
-            <a
-              href="https://atomgit.com/QuantumNous/new-api"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 font-medium tracking-tight transition-colors max-sm:text-sm"
-            >
-              <AtomGitIcon />
-              AtomGit
-            </a>
           </div>
         </Hero>
       </div>

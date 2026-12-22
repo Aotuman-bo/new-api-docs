@@ -24,12 +24,25 @@ export default async function Layout({
   }
 
   const base = baseOptions(lang);
+  const ALLOWED_SECTIONS = ['api', 'apps'];
+  const fullTree = source.pageTree[lang];
+  const tree = {
+    ...fullTree,
+    children: fullTree.children.filter(
+      (node) =>
+        node.type === 'folder' &&
+        node.index !== undefined &&
+        ALLOWED_SECTIONS.some((section) =>
+          node.index?.url.endsWith(`/docs/${section}`)
+        )
+    ),
+  };
 
   return (
     <DocsLayout
       {...base}
       tabMode="top"
-      tree={source.pageTree[lang]}
+      tree={tree}
       links={[]}
       sidebar={{
         defaultOpenLevel: 0,

@@ -24,6 +24,9 @@ export default async function Page(props: {
   params: Promise<{ lang: string; slug?: string[] }>;
 }) {
   const { slug, lang } = await props.params;
+  if (!slug || slug.length === 0) {
+    redirect(`/${lang}/docs/api`);
+  }
   const page = source.getPage(slug, lang);
   if (
     !page &&
