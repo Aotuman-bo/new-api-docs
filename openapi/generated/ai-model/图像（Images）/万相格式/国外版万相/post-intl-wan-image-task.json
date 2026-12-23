@@ -28,21 +28,6 @@
         "summary": "图像生成异步",
         "description": "阿里云百炼万相图像生成异步接口，参考阿里云百炼万相接口。\n\n图像生成异步接口 POST 地址：`/intl/image/generation/tasks`\n\n请求头：\n- `Authorization: Bearer sk-xxxxxx`\n\n任务创建成功后返回 `task_id`，请通过图像异步任务查询接口获取生成结果。",
         "operationId": "createWanImageTaskIntl",
-        "parameters": [
-          {
-            "name": "X-DashScope-Async",
-            "in": "header",
-            "required": true,
-            "description": "异步任务标识，固定为 `enable`。",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "enable"
-              ],
-              "default": "enable"
-            }
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
