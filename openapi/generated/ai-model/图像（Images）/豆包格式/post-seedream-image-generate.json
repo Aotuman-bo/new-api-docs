@@ -38,9 +38,9 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型 ID，例如 `doubao-seedream-5-0-260128`、`doubao-seedream-5-5-261028`。",
+                    "description": "模型 ID，例如 `ddoubao-seedream-5.5`、`doubao-seedream-5.0-flash`。",
                     "examples": [
-                      "doubao-seedream-5-0-260128"
+                      "ddoubao-seedream-5.5"
                     ]
                   },
                   "prompt": {
@@ -229,7 +229,7 @@
                 ]
               },
               "example": {
-                "model": "doubao-seedream-5-0-260128",
+                "model": "ddoubao-seedream-5.5",
                 "prompt": "充满活力的特写编辑肖像，工作室灯光效果强烈。",
                 "size": "2K",
                 "output_format": "png",
@@ -255,7 +255,7 @@
                       "type": "string",
                       "description": "模型 ID。",
                       "examples": [
-                        "doubao-seedream-5-0-260128"
+                        "ddoubao-seedream-5.5"
                       ]
                     },
                     "created": {
@@ -393,7 +393,7 @@
                   ]
                 },
                 "example": {
-                  "model": "doubao-seedream-5-0-260128",
+                  "model": "ddoubao-seedream-5.5",
                   "created": 1757321139,
                   "data": [
                     {

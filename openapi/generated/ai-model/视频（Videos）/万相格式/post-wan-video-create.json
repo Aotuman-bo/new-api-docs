@@ -37,9 +37,9 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型名称，例如 `wan2.7-t2v-2026-06-12`。",
+                    "description": "模型名称，例如 `wan2.6-t2v`。",
                     "examples": [
-                      "wan2.7-t2v-2026-06-12"
+                      "wan2.6-t2v"
                     ]
                   },
                   "input": {
@@ -50,13 +50,6 @@
                         "description": "视频描述提示词，长度不超过 5000 字符。",
                         "examples": [
                           "一只小猫在月光下奔跑"
-                        ]
-                      },
-                      "negative_prompt": {
-                        "type": "string",
-                        "description": "反向提示词，描述不希望出现的内容，长度不超过 500 字符。",
-                        "examples": [
-                          "花朵"
                         ]
                       },
                       "audio_url": {
@@ -151,10 +144,9 @@
                 ]
               },
               "example": {
-                "model": "wan2.7-t2v-2026-06-12",
+                "model": "wan2.6-t2v",
                 "input": {
-                  "prompt": "一只小猫在月光下奔跑",
-                  "negative_prompt": "花朵"
+                  "prompt": "一只小猫在月光下奔跑"
                 },
                 "parameters": {
                   "resolution": "720P",
